@@ -14,6 +14,7 @@ export function SiteHeader() {
   const n = t.nav;
   const navItems = [
     { label: n.home, en: "HOME", href: href("/") },
+    { label: n.datasets, en: "DATASETS", href: href("/datasets") },
     { label: n.ideas, en: "IDEAS", href: href("/ideas") },
     { label: n.about, en: "ABOUT", href: href("/#about") },
     { label: n.projects, en: "PROJECTS", href: href("/#ecosystem") },

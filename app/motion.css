@@ -207,3 +207,12 @@ html { scroll-behavior:smooth; }
 @keyframes lc-pulse { 0%,100% { opacity:.7; } 50% { opacity:1; } }
 @keyframes lc-soon { 0%,100% { box-shadow:0 0 0 0 rgba(255,59,92,.35); } 50% { box-shadow:0 0 0 8px rgba(255,59,92,0); } }
 @media (prefers-reduced-motion:reduce) { .lc-barfi-ring-a, .lc-barfi-ring-b, .lc-barfi-card, .lc-barfi-floor, .lc-soon { animation:none; } }
+
+/* Datasets page 3D icon */
+.dc-dataset-canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; transition: opacity .6s ease; }
+.dc-dataset-fallback { transition: opacity .5s ease; }
+.dc-dataset-scene[data-ready="1"] .dc-dataset-fallback { opacity: 0; }
+.dc-dataset-scene::before {
+  content: ""; position: absolute; inset: 12%; z-index: -1; border-radius: 50%;
+  background: radial-gradient(circle, rgb(200 16 46 / .28), transparent 65%); filter: blur(30px);
+}

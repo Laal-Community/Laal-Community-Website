@@ -1,24 +1,17 @@
 'use client'
 
 import { useState } from "react";
+import Link from "next/link";
 import { SectionHeading } from "@/components/section-heading";
 import { Icon } from "@/components/icon";
 import { useI18n } from "@/components/i18n-provider";
+import { datasets } from "@/lib/datasets";
 
 const GH = "https://github.com/Laal-Community/";
 
-type DatasetKey = keyof ReturnType<typeof useI18n>["t"]["ecosystem"]["datasets"];
 type AppKey = keyof ReturnType<typeof useI18n>["t"]["ecosystem"]["apps"];
 type ProjectKey = keyof ReturnType<typeof useI18n>["t"]["ecosystem"]["projects"];
 
-const datasets: { key: DatasetKey; en: string; site: string; repo: string }[] = [
-  { key: "woluswali", en: "Afghanistan Districts", site: "https://laal-community.github.io/datasets-afghanistan-woluswali/", repo: GH + "datasets-afghanistan-woluswali" },
-  { key: "provinces", en: "Afghanistan Provinces", site: "https://laal-community.github.io/dataset-afghanistan-provinces/", repo: GH + "dataset-afghanistan-provinces" },
-  { key: "calendar", en: "Solar Hijri Calendar", site: "https://laal-community.github.io/dataset-solar-hijri-calendar/", repo: GH + "dataset-solar-hijri-calendar" },
-  { key: "countries", en: "Country Codes", site: "https://laal-community.github.io/dataset-country-codes/", repo: GH + "dataset-country-codes" },
-  { key: "differences", en: "Afghan & Iranian Persian", site: "https://laal-community.github.io/dataset-dari-persian-differences/", repo: GH + "dataset-dari-persian-differences" },
-  { key: "svgData", en: "SVG World Maps Data", site: "https://svg-world-maps.vercel.app/", repo: GH + "svg-world-maps-data" },
-];
 
 const apps: { key: AppKey; site: string; repo: string; icon: string; color: string }[] = [
   { key: "gheymat", site: "https://laal-community.github.io/Gheymat-Chap/", repo: GH + "Gheymat-Chap", icon: "https://laal-community.github.io/Gheymat-Chap/assets/android-chrome-192x192.png", color: "#059669" },
@@ -40,7 +33,7 @@ const counts = { datasets: datasets.length, apps: apps.length, projects: project
 type TabId = (typeof tabIds)[number];
 
 export function Ecosystem() {
-  const { t: dict } = useI18n();
+  const { t: dict, href } = useI18n();
   const e = dict.ecosystem;
   const [tab, setTab] = useState<TabId>("datasets");
   const idx = tabIds.indexOf(tab);
@@ -68,7 +61,7 @@ export function Ecosystem() {
         <div key={tab} role="tabpanel" data-no-reveal className="mt-12">
           {tab === "datasets" && (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {datasets.map((d, i) => { const x = e.datasets[d.key]; return (
+              {datasets.filter((d) => d.site).map((d, i) => { const x = e.datasets[d.key]; return (
                 <article key={d.repo} className="dc-card dc-pop-in flex flex-col rounded-2xl border border-white/[.08] bg-[#160B0D] p-6" style={{ animationDelay: `${i * 70}ms` }}>
                   <div className="flex items-start justify-between gap-3">
                     <span className="grid h-11 w-11 place-items-center rounded-xl border border-[#FF3B5C]/25 bg-gradient-to-br from-[#FF3B5C]/15 to-[#C8102E]/10 text-[#FB5562]"><Icon name="list" className="h-5 w-5" /></span>
@@ -78,11 +71,16 @@ export function Ecosystem() {
                   <h3 className="mt-2 text-lg font-extrabold">{x.name}</h3>
                   <p className="mt-2 flex-1 text-xs leading-7 text-[#AA9297]">{x.desc}</p>
                   <div className="mt-6 flex gap-2">
-                    <a href={d.site} target="_blank" rel="noreferrer" className="dc-button dc-shine relative inline-flex flex-1 items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-l from-[#C8102E] to-[#e40e27] px-4 py-2.5 text-xs font-extrabold text-white">{e.viewApi} <Icon name="arrow-up-right" className="h-3.5 w-3.5" /></a>
+                    <a href={d.site!} target="_blank" rel="noreferrer" className="dc-button dc-shine relative inline-flex flex-1 items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-l from-[#C8102E] to-[#e40e27] px-4 py-2.5 text-xs font-extrabold text-white">{e.viewApi} <Icon name="arrow-up-right" className="h-3.5 w-3.5" /></a>
                     <a href={d.repo} target="_blank" rel="noreferrer" aria-label={`${e.codeOn}: ${x.name}`} className="dc-button inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/[.04] px-3.5 text-[#e0cfd2] hover:bg-white/[.08]"><Icon name="code" /></a>
                   </div>
                 </article>
               ); })}
+              <Link href={href("/datasets")} className="dc-card dc-pop-in group flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-[#FF3B5C]/30 bg-[#FF3B5C]/[.04] p-6 text-center" style={{ animationDelay: "420ms" }}>
+                <span className="grid h-11 w-11 place-items-center rounded-full border border-[#FF3B5C]/30 text-[#FB5562] transition group-hover:-translate-y-0.5"><Icon name="arrow-up-right" /></span>
+                <span className="text-sm font-extrabold">{e.allDatasets}</span>
+                <span className="text-[11px] leading-6 text-[#AA9297]">{e.allDatasetsHint}</span>
+              </Link>
             </div>
           )}
 
