@@ -44,6 +44,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     creator: "Laal Community",
     publisher: "Laal Community",
     category: "technology",
+    verification: { google: "gTVvXWgVqXKU6AfSRkuQa4O39VGzRS9zcA4y9eT3uUo" },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
     alternates: {
       canonical: localePath(lang, "/"),
