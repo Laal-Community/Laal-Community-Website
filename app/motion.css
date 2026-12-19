@@ -216,3 +216,14 @@ html { scroll-behavior:smooth; }
   content: ""; position: absolute; inset: 12%; z-index: -1; border-radius: 50%;
   background: radial-gradient(circle, rgb(200 16 46 / .28), transparent 65%); filter: blur(30px);
 }
+
+/* Barfi page 3D character */
+.lc-barfi3d-canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; animation: lc-fade-in .6s ease both; }
+.lc-barfi3d-still { transition: opacity .5s ease; }
+.lc-barfi3d[data-ready="1"] .lc-barfi3d-still { opacity: 0; }
+.lc-barfi3d::before {
+  content: ""; position: absolute; inset: 8% 6% 14%; z-index: -1; border-radius: 50%;
+  background: radial-gradient(circle, rgb(169 205 242 / .35), rgb(200 16 46 / .18) 45%, transparent 70%); filter: blur(24px);
+}
+.lc-barfi3d-floor { background: radial-gradient(closest-side, rgb(255 255 255 / .18), transparent); }
+@keyframes lc-fade-in { from { opacity: 0 } to { opacity: 1 } }

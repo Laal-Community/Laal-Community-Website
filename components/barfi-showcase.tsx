@@ -1,13 +1,14 @@
 'use client'
 
 import { useRef } from "react";
+import Link from "next/link";
 import { Icon } from "@/components/icon";
 import { useI18n } from "@/components/i18n-provider";
 
 const gems = Array.from({ length: 8 }, (_, i) => i);
 
 export function BarfiShowcase() {
-  const { t } = useI18n();
+  const { t, href } = useI18n();
   const b = t.barfi;
   const stage = useRef<HTMLDivElement>(null);
 
@@ -60,7 +61,7 @@ export function BarfiShowcase() {
           </div>
           <p className="mt-4 max-w-xl text-xs leading-7 text-[#BCA5A9] sm:text-sm">
             {b.storeNote}{" "}
-            <a href="https://github.com/Laal-Community/barfi" target="_blank" rel="noreferrer" className="underline decoration-dotted underline-offset-4 hover:text-[#F5E8EA]">{b.cta}</a>
+            <Link href={href("/barfi")} className="underline decoration-dotted underline-offset-4 hover:text-[#F5E8EA]">{b.more}</Link>
           </p>
         </div>
 
