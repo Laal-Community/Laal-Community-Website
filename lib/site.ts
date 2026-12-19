@@ -1,0 +1,89 @@
+import { datasets } from "@/lib/datasets";
+
+/** The site's canonical address. Used for metadataBase, the sitemap, robots and structured data. */
+export const SITE_URL = "https://laalcommunity.vercel.app";
+export const GITHUB_URL = "https://github.com/Laal-Community";
+export const BARFI = {
+  store: "https://myappkhana.com/en/app/barfi",
+  web: "https://barfiaf.vercel.app/",
+  repo: "https://github.com/Laal-Community/barfi",
+};
+
+/** Public pages, without a locale prefix (Persian lives at these clean URLs). */
+export const PAGES = ["/", "/barfi", "/datasets", "/ideas"] as const;
+
+export const abs = (path: string) => (path.startsWith("http") ? path : `${SITE_URL}${path === "/" ? "" : path}` || SITE_URL);
+
+/** hreflang map for a page path. */
+export function languagesFor(path: string) {
+  const p = path === "/" ? "" : path;
+  return { "fa-AF": p || "/", "ps-AF": `/ps${p}`, en: `/en${p}`, "x-default": p || "/" };
+}
+
+const org = {
+  "@type": "Organization",
+  "@id": `${SITE_URL}/#org`,
+  name: "Laal Community",
+  alternateName: ["لعل کامیونیتی", "Laal", "د لعل ټولنه"],
+  url: SITE_URL,
+  logo: `${SITE_URL}/laal-logo.webp`,
+  sameAs: [GITHUB_URL],
+  description: "Laal Community is a tech community from Afghanistan building useful tools, datasets and learning apps in Persian (Dari) and Pashto.",
+  areaServed: { "@type": "Country", name: "Afghanistan" },
+  knowsLanguage: ["fa-AF", "ps-AF", "en"],
+};
+
+export function siteJsonLd(lang: string, description: string) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      org,
+      { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: SITE_URL, name: "Laal Community", inLanguage: lang, description, publisher: { "@id": `${SITE_URL}/#org` } },
+    ],
+  };
+}
+
+export function barfiJsonLd(url: string, description: string, lang: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    name: "Barfi",
+    alternateName: ["برفی", "برفي"],
+    url,
+    description,
+    inLanguage: ["fa-AF", "ps-AF"],
+    applicationCategory: "EducationalApplication",
+    operatingSystem: "Android, iOS (web app), Web",
+    image: `${SITE_URL}/barfi-wave.webp`,
+    installUrl: BARFI.store,
+    sameAs: [BARFI.repo, BARFI.web],
+    author: { "@id": `${SITE_URL}/#org` },
+    publisher: { "@id": `${SITE_URL}/#org` },
+    audience: { "@type": "EducationalAudience", educationalRole: "student" },
+    teaches: ["Programming", "Data structures and algorithms", "English language", "English alphabet for children"],
+    availableLanguage: lang,
+  };
+}
+
+export function datasetsJsonLd(url: string, names: Record<string, { name: string; desc: string }>) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    url,
+    itemListElement: datasets.map((d, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Dataset",
+        name: `${d.en} (${names[d.key].name})`,
+        description: `${names[d.key].desc} ${d.en} dataset by Laal Community.`,
+        url: d.site ?? d.repo,
+        sameAs: d.repo,
+        creator: { "@id": `${SITE_URL}/#org` },
+        inLanguage: d.langs ? ["fa", "ps", "en"] : ["fa"],
+        spatialCoverage: d.key === "svgData" || d.key === "countries" ? undefined : { "@type": "Place", name: "Afghanistan" },
+        ...(d.api ? { distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: d.api }] } : {}),
+      },
+    })),
+  };
+}

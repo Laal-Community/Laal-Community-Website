@@ -16,6 +16,7 @@ export function SiteFooter({ t, lang }: { t: Dictionary; lang: Locale }) {
     [L.contribute, localePath(lang, "/#contribute")],
   ];
   const build: [string, string][] = [
+    [t.nav.barfi, localePath(lang, "/barfi")],
     [L.datasets, localePath(lang, "/datasets")],
     [L.apps, localePath(lang, "/#ecosystem")],
     [L.ideas, localePath(lang, "/ideas")],

@@ -10,6 +10,7 @@ import { IdeaForm } from "@/components/ideas/idea-form";
 import { Icon } from "@/components/icon";
 import { getRankedIdeas, getVoteOf } from "@/lib/ideas";
 import { getDictionary } from "@/dictionaries";
+import { languagesFor } from "@/lib/site";
 import { hasLocale, localeMeta, localePath } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/ideas">): Promise<Metadata> {
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/ideas">): 
   return {
     title: t.meta.ideasTitle,
     description: t.meta.ideasDescription,
-    alternates: { canonical: localePath(lang, "/ideas"), languages: { "fa-AF": "/ideas", "ps-AF": "/ps/ideas", en: "/en/ideas" } },
+    alternates: { canonical: localePath(lang, "/ideas"), languages: languagesFor("/ideas") },
     openGraph: { title: `${t.meta.ideasTitle} | Laal Community`, description: t.meta.ideasDescription, url: localePath(lang, "/ideas") },
   };
 }

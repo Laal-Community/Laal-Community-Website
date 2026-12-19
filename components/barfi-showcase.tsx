@@ -50,8 +50,12 @@ export function BarfiShowcase() {
             ))}
           </ul>
           <div className="mt-9 flex flex-wrap items-center gap-3">
-            <a href="https://myappkhana.com/en/app/barfi" target="_blank" rel="noreferrer" data-magnetic
+            <Link href={href("/barfi")} data-magnetic
               className="dc-button inline-flex items-center gap-3 rounded-xl bg-gradient-to-l from-[#C8102E] to-[#e40e27] px-6 py-3.5 text-sm font-extrabold text-white shadow-[0_10px_40px_-10px_rgba(228,14,39,.7)] hover:brightness-110">
+              <Icon name="sparkle" /> {b.more}
+            </Link>
+            <a href="https://myappkhana.com/en/app/barfi" target="_blank" rel="noreferrer" data-magnetic
+              className="dc-button inline-flex items-center gap-3 rounded-xl border border-white/15 bg-white/[.04] px-6 py-3.5 text-sm font-bold text-[#F5E8EA] backdrop-blur hover:border-[#fb6e8b]/50 hover:bg-white/[.08]">
               <Icon name="arrow-down" /> {b.store}
             </a>
             <a href="https://barfiaf.vercel.app/?source=laal" target="_blank" rel="noreferrer" data-magnetic
@@ -60,8 +64,7 @@ export function BarfiShowcase() {
             </a>
           </div>
           <p className="mt-4 max-w-xl text-xs leading-7 text-[#BCA5A9] sm:text-sm">
-            {b.storeNote}{" "}
-            <Link href={href("/barfi")} className="underline decoration-dotted underline-offset-4 hover:text-[#F5E8EA]">{b.more}</Link>
+            {b.storeNote}
           </p>
         </div>
 
@@ -75,6 +78,7 @@ export function BarfiShowcase() {
             </div>
             <div className="lc-barfi-ring lc-barfi-ring-b absolute left-1/2 top-1/2 h-[64%] w-[64%]" />
             <div className="lc-barfi-card absolute left-1/2 top-1/2 h-[62%] w-[62%]">
+              <Link href={href("/barfi")} aria-label={b.more} className="absolute inset-0 z-10 rounded-[38px]" />
               <div className="lc-barfi-glass absolute inset-0 rounded-[38px]" />
               <img src="/barfi-wave.webp" alt={b.alt} width={420} height={374} loading="lazy" className="lc-barfi-img absolute inset-[8%] h-[84%] w-[84%] object-contain" />
               <span className="lc-barfi-tag absolute -top-4 left-1/2 rounded-full bg-gradient-to-l from-[#C8102E] to-[#e40e27] px-4 py-1.5 text-[11px] font-extrabold text-white shadow-lg shadow-red-950/60">{b.soon}</span>

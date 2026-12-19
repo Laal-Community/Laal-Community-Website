@@ -6,6 +6,8 @@ import { SectionHeading } from "@/components/section-heading";
 import { BarfiStage } from "@/components/barfi-stage";
 import { Icon } from "@/components/icon";
 import { getDictionary } from "@/dictionaries";
+import { languagesFor, barfiJsonLd, SITE_URL } from "@/lib/site";
+import { JsonLd } from "@/components/json-ld";
 import { hasLocale, localeMeta, localePath } from "@/lib/i18n";
 
 const STORE = "https://myappkhana.com/en/app/barfi";
@@ -20,8 +22,10 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/barfi">): 
   return {
     title: t.meta.barfiTitle,
     description: t.meta.barfiDescription,
-    alternates: { canonical: localePath(lang, "/barfi"), languages: { "fa-AF": "/barfi", "ps-AF": "/ps/barfi", en: "/en/barfi" } },
-    openGraph: { title: `${t.meta.barfiTitle} | Laal Community`, description: t.meta.barfiDescription, url: localePath(lang, "/barfi") },
+    alternates: { canonical: localePath(lang, "/barfi"), languages: languagesFor("/barfi") },
+    keywords: lang === "en" ? ["Barfi", "learn programming", "learn English", "Pashto", "Persian", "Dari", "Afghanistan", "educational app", "snow leopard"] : ["برفی", "برفي", "یادگیری برنامه‌نویسی", "یادگیری انگلیسی", "اپ آموزشی", "فارسی", "پشتو", "افغانستان", "پلنگ برفی"],
+    openGraph: { title: `${t.meta.barfiTitle} | Laal Community`, description: t.meta.barfiDescription, url: localePath(lang, "/barfi"), images: [{ url: "/barfi-wave.webp", width: 420, height: 374, alt: t.barfi.alt }] },
+    twitter: { card: "summary", title: t.meta.barfiTitle, description: t.meta.barfiDescription, images: ["/barfi-wave.webp"] },
   };
 }
 
@@ -46,6 +50,7 @@ export default async function BarfiPage({ params }: PageProps<"/[lang]/barfi">) 
 
   return (
     <main dir={dir} lang={htmlLang} className="dc-site min-h-screen overflow-x-clip bg-[#090506] text-[#FED1DA] selection:bg-rose-300 selection:text-[#090506]">
+      <JsonLd data={barfiJsonLd(SITE_URL + localePath(lang, "/barfi"), t.meta.barfiDescription, htmlLang)} />
       <SiteHeader />
 
       {/* Hero with the 3D character */}

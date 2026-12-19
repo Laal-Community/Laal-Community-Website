@@ -8,7 +8,7 @@
 
 **دری** | [پښتو](README-ps.md)
 
-[🌐 باز کردن وب‌سایت](https://daricommunity.vercel.app)
+[🌐 باز کردن وب‌سایت](https://laalcommunity.vercel.app)
 
 </div>
 
@@ -92,7 +92,7 @@ proxy.ts           مسیرهای زبان (دری بدون پیشوند، /ps �
 برای مشارکت لازم نیست حتماً برنامه‌نویس باشید. پیشنهاد ایده، گزارش خطا، بهبود ترجمه یا مستندات هم ارزشمند است. لطفاً پیش از شروع [راهنمای مشارکت](CONTRIBUTING.md) و [آیین‌نامهٔ رفتاری](CODE_OF_CONDUCT.md) را بخوانید.
 
 - [گزارش خطا یا پیشنهاد](https://github.com/Laal-Community/Laal-Community-Website/issues)
-- [ثبت ایده در وب‌سایت](https://daricommunity.vercel.app/ideas)
+- [ثبت ایده در وب‌سایت](https://laalcommunity.vercel.app/ideas)
 - [لعل کامیونیتی در گیت‌هاب](https://github.com/Laal-Community)
 
 ## مجوز

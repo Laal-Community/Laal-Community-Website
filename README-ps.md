@@ -8,7 +8,7 @@
 
 [دری](README.md) | **پښتو**
 
-[🌐 وېب‌پاڼه پرانیزئ](https://daricommunity.vercel.app/ps)
+[🌐 وېب‌پاڼه پرانیزئ](https://laalcommunity.vercel.app/ps)
 
 </div>
 
@@ -92,7 +92,7 @@ proxy.ts           د ژبې لارې (دري بې مختاړي، /ps او /en)
 د ونډې اخیستو لپاره اړینه نه ده چې پروګرام‌جوړونکی اوسئ. د مفکورې وړاندیز، د تېروتنې راپور، د ژباړې یا اسنادو ښه کول هم ارزښت لري. مهرباني وکړئ له پیل مخکې [د ونډې لارښود](CONTRIBUTING.md) او [د چلند کړنلار](CODE_OF_CONDUCT.md) ولولئ.
 
 - [د تېروتنې راپور یا وړاندیز](https://github.com/Laal-Community/Laal-Community-Website/issues)
-- [په وېب‌پاڼه کې مفکوره ثبت کړئ](https://daricommunity.vercel.app/ps/ideas)
+- [په وېب‌پاڼه کې مفکوره ثبت کړئ](https://laalcommunity.vercel.app/ps/ideas)
 - [لعل کمیونټي په ګیټ‌هب کې](https://github.com/Laal-Community)
 
 ## جواز

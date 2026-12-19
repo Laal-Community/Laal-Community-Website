@@ -1,0 +1,43 @@
+# Laal Community (لعل کامیونیتی)
+
+> Laal Community is a tech community from Afghanistan that builds useful tools, datasets and learning apps in Persian (Dari, Afghan Persian) and Pashto, with English where it helps. Its slogan is "From raw stone to gem" (از سنگ خام تا گوهر). The site is in Persian at clean URLs, Pashto under /ps and English under /en.
+
+- Website: https://laalcommunity.vercel.app/
+- GitHub: https://github.com/Laal-Community
+- Pashto: https://laalcommunity.vercel.app/ps
+- English: https://laalcommunity.vercel.app/en
+
+## Barfi (برفی)
+
+Barfi is Laal Community's flagship learning app. Barfi is a snow leopard, Afghanistan's national animal; he and four friends (Saad from Kabul, Gulnaz from Mazar-i-Sharif, Zaid from Kandahar, Aida from Herat) guide learners through short, game-like daily lessons in Persian or Pashto.
+
+- [Barfi page](https://laalcommunity.vercel.app/en/barfi): courses, characters, features
+- [Android, MyAppKhana](https://myappkhana.com/en/app/barfi)
+- [Web app, iPhone and other devices](https://barfiaf.vercel.app/)
+- [Source code](https://github.com/Laal-Community/barfi)
+
+Courses: Programming (8 units, 23 lessons); Data Structures and Algorithms (17 units, 51 lessons); English (15 units, 45 lessons, with spoken pronunciation); English Alphabet for Kids under 6 (7 units, 38 lessons). Features: XP, daily goals and streaks with a shield, energy, smart review of missed questions, a character builder (skin tone, hair, chador or pakol, glasses, clothes), forgiving spelling, interactive diagrams, installable as an app.
+
+## Datasets
+
+Each dataset has its own GitHub repository; most have a public JSON API and a search page. Overview: https://laalcommunity.vercel.app/en/datasets
+
+- [Afghanistan Districts (ولسوالی‌ها)](https://laal-community.github.io/datasets-afghanistan-woluswali/): 422 districts in 34 provinces, names in Persian, Pashto and English, linked by ISO 3166-2 province code. API: https://laal-community.github.io/datasets-afghanistan-woluswali/api/AfghanistanDistricts
+- [Afghanistan Provinces (ولایات)](https://laal-community.github.io/dataset-afghanistan-provinces/): 34 provinces with capital, ISO 3166-2 code and region in three languages. API: https://laal-community.github.io/dataset-afghanistan-provinces/api/AfghanistanProvinces
+- [Solar Hijri Calendar](https://laal-community.github.io/dataset-solar-hijri-calendar/): 12 months, 7 weekdays and 4 seasons in Persian, Pashto and English, with day counts and approximate Gregorian mapping. API: https://laal-community.github.io/dataset-solar-hijri-calendar/api/solar-hijri-calendar
+- [Country Codes](https://laal-community.github.io/dataset-country-codes/): 249 countries and territories in three languages with ISO codes and calling codes. API: https://laal-community.github.io/dataset-country-codes/api/country-codes
+- [Afghan and Iranian Persian differences](https://laal-community.github.io/dataset-dari-persian-differences/): words, usage and pronunciation that differ between Afghan and Iranian Persian, each with a source. API: https://laal-community.github.io/dataset-dari-persian-differences/api/dari-persian-differences
+- [Vajeyab dictionary data](https://github.com/Laal-Community/vajeyab-data): draft entries for a dictionary of Afghan Persian, one JSON file per word, based on DMLex.
+- [SVG World Maps data](https://github.com/Laal-Community/svg-world-maps-data): raw SVG map files for the svg-world-maps library.
+
+## Apps
+
+- [Gheymat-Chap (قیمت‌چاپ)](https://laal-community.github.io/Gheymat-Chap/): make price labels with barcodes and print them on A4.
+- [Mima Translator](https://mima-translator.vercel.app): English, Persian and Pashto translation tuned to your field.
+- [Zakat and Ushr](https://laal-community.github.io/zakat-ushr-calculator/): zakat and ushr calculator based on Hanafi fiqh.
+- [Paymana (پیمانه)](https://laal-community.github.io/paymana/): convert Afghan units (seer, man, jerib, gaz) to kilograms, hectares and metres, with province presets.
+
+## Get involved
+
+- [Ideas](https://laalcommunity.vercel.app/en/ideas): suggest a project and vote on others.
+- [GitHub](https://github.com/Laal-Community): contribute code, lessons or data.

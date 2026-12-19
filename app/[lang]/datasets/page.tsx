@@ -8,6 +8,8 @@ import { DatasetScene } from "@/components/dataset-scene";
 import { Icon } from "@/components/icon";
 import { getDictionary } from "@/dictionaries";
 import { datasets } from "@/lib/datasets";
+import { languagesFor, datasetsJsonLd, SITE_URL } from "@/lib/site";
+import { JsonLd } from "@/components/json-ld";
 import { hasLocale, localeMeta, localePath } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/datasets">): Promise<Metadata> {
@@ -17,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/datasets">
   return {
     title: t.meta.datasetsTitle,
     description: t.meta.datasetsDescription,
-    alternates: { canonical: localePath(lang, "/datasets"), languages: { "fa-AF": "/datasets", "ps-AF": "/ps/datasets", en: "/en/datasets" } },
+    alternates: { canonical: localePath(lang, "/datasets"), languages: languagesFor("/datasets") },
     openGraph: { title: `${t.meta.datasetsTitle} | Laal Community`, description: t.meta.datasetsDescription, url: localePath(lang, "/datasets") },
   };
 }
@@ -32,6 +34,7 @@ export default async function DatasetsPage({ params }: PageProps<"/[lang]/datase
 
   return (
     <main dir={dir} lang={htmlLang} className="dc-site min-h-screen overflow-x-clip bg-[#090506] text-[#FED1DA] selection:bg-rose-300 selection:text-[#090506]">
+      <JsonLd data={datasetsJsonLd(SITE_URL + localePath(lang, "/datasets"), names)} />
       <SiteHeader />
 
       {/* Hero with the 3D dataset icon */}
