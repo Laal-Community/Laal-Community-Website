@@ -227,3 +227,58 @@ html { scroll-behavior:smooth; }
 }
 .lc-barfi3d-floor { background: radial-gradient(closest-side, rgb(255 255 255 / .18), transparent); }
 @keyframes lc-fade-in { from { opacity: 0 } to { opacity: 1 } }
+
+/* ---------- Barfi page: 3D gallery of app screens (components/barfi-gallery.tsx) ---------- */
+.lc-gallery { --pw: min(210px, 52vw); position: relative; user-select: none; -webkit-user-select: none; }
+.lc-gallery-stage {
+  position: relative; height: calc(var(--pw) * 2.17 + 40px); perspective: 1100px; perspective-origin: 50% 40%;
+  touch-action: pan-y; cursor: grab; overflow: hidden; contain: layout paint;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.lc-gallery-stage.is-drag { cursor: grabbing; }
+.lc-gallery-floor {
+  position: absolute; left: 50%; bottom: 6px; width: 120%; height: 90px; transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(228, 14, 39, .28), transparent 65%); filter: blur(6px);
+}
+.lc-phone {
+  position: absolute; left: 50%; top: 12px; width: var(--pw); margin: 0 0 0 calc(var(--pw) / -2);
+  transform-style: preserve-3d; will-change: transform, opacity;
+  transform:
+    translateX(calc(var(--d) * var(--pw) * .62))
+    translateZ(calc(var(--a) * -150px))
+    rotateY(calc(var(--d) * -38deg))
+    scale(calc(1 - var(--a) * .06));
+  opacity: calc(1.15 - var(--a) * .3);
+  transition: transform .75s cubic-bezier(.2, .8, .2, 1), opacity .75s ease, filter .75s ease;
+  filter: brightness(calc(1 - var(--a) * .18));
+}
+.lc-gallery-stage.is-drag .lc-phone { transition: none; }
+.lc-phone:not(.is-front) { cursor: pointer; }
+.lc-phone-body {
+  position: relative; border-radius: calc(var(--pw) * .14); padding: calc(var(--pw) * .035);
+  background: linear-gradient(145deg, #3a2328, #150a0c 60%); box-shadow:
+    0 0 0 1px rgba(255, 255, 255, .08) inset, 0 30px 60px -20px rgba(0, 0, 0, .85), 0 0 50px -18px rgba(228, 14, 39, .45);
+}
+.lc-phone-body img { display: block; width: 100%; height: auto; aspect-ratio: 540 / 1169; border-radius: calc(var(--pw) * .11); background: #f3f6fb; pointer-events: none; }
+.lc-phone-notch { position: absolute; z-index: 2; top: calc(var(--pw) * .055); left: 50%; width: 30%; height: calc(var(--pw) * .055); transform: translateX(-50%); border-radius: 99px; background: #0b0506; }
+.lc-phone-glare {
+  position: absolute; inset: calc(var(--pw) * .035); border-radius: calc(var(--pw) * .11); pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, .22), transparent 35%, transparent 70%, rgba(255, 255, 255, .06));
+}
+.lc-phone.is-front .lc-phone-body { animation: lc-phone-float 5s ease-in-out infinite; }
+@keyframes lc-phone-float { 50% { transform: translateY(-8px); } }
+.lc-gallery-caption { margin: 14px 0 0; min-height: 1.8em; text-align: center; font-weight: 800; color: #F5E8EA; font-size: .95rem; }
+.lc-gallery-nav { margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 12px; }
+.lc-gallery-nav > button {
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .15); background: rgba(255, 255, 255, .04);
+  color: #F5E8EA; font-size: 1.4rem; line-height: 1; display: grid; place-items: center;
+}
+.lc-gallery-dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; max-width: 60vw; }
+.lc-gallery-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px; background: rgba(255, 255, 255, .22); transition: width .3s, background .3s; }
+.lc-gallery-dots button.on { width: 22px; background: #FF3B5C; }
+@media (min-width: 768px) { .lc-gallery { --pw: 240px; } .lc-gallery-stage { perspective: 1400px; } }
+.lc-gallery-still { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 4px 16px; }
+.lc-phone-still { position: static; flex: none; width: 200px; margin: 0; transform: none; opacity: 1; filter: none; scroll-snap-align: center; }
+.lc-phone-still img { width: 100%; height: auto; border-radius: 22px; }
+.lc-phone-still figcaption { margin-top: 8px; text-align: center; font-size: .8rem; font-weight: 700; color: #E5D6D9; }

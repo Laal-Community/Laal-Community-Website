@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SectionHeading } from "@/components/section-heading";
 import { BarfiStage } from "@/components/barfi-stage";
+import { BarfiGallery } from "@/components/barfi-gallery";
 import { Icon } from "@/components/icon";
 import { getDictionary } from "@/dictionaries";
 import { languagesFor, barfiJsonLd, SITE_URL } from "@/lib/site";
@@ -12,8 +13,8 @@ import { hasLocale, localeMeta, localePath } from "@/lib/i18n";
 
 const STORE = "https://myappkhana.com/en/app/barfi";
 const WEB = "https://barfiaf.vercel.app/?source=laal";
-const REPO = "https://github.com/Laal-Community/barfi";
-const TECH = ["React 19", "TypeScript", "Vite", "three.js", "PWA · Workbox", "Zustand", "Zod", "Vitest", "Supabase", "Capacitor", "Vazirmatn"];
+/** Screens from inside the app (public/barfi/app), in the order the gallery shows them. */
+const SHOTS = ["english-path", "english-lesson", "code-path", "code-lesson", "english-quiz", "pronunciation", "practice", "friends", "certificate", "league"] as const;
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/barfi">): Promise<Metadata> {
   const { lang } = await params;
@@ -37,7 +38,7 @@ export default async function BarfiPage({ params }: PageProps<"/[lang]/barfi">) 
   const b = t.barfi;
   const { dir, htmlLang } = localeMeta[lang];
 
-  const Ctas = () => (
+  const ctas = (
     <div className="flex flex-wrap items-center gap-3">
       <a href={STORE} target="_blank" rel="noreferrer" className="dc-button dc-shine relative inline-flex items-center gap-3 overflow-hidden rounded-xl bg-gradient-to-l from-[#C8102E] to-[#e40e27] px-6 py-3.5 text-sm font-extrabold text-white shadow-[0_10px_40px_-10px_rgba(228,14,39,.7)]">
         <Icon name="arrow-down" /> {b.store}
@@ -77,7 +78,7 @@ export default async function BarfiPage({ params }: PageProps<"/[lang]/barfi">) 
                 </div>
               ))}
             </dl>
-            <div className="mt-8"><Ctas /></div>
+            <div className="mt-8">{ctas}</div>
             <p className="mt-4 max-w-xl text-xs leading-7 text-[#8F777C]">{b.storeNote}</p>
           </div>
           <div className="order-1 lg:order-2">
@@ -91,13 +92,19 @@ export default async function BarfiPage({ params }: PageProps<"/[lang]/barfi">) 
         <div className="dc-grid pointer-events-none absolute inset-0 opacity-60" />
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <SectionHeading eyebrow={p.coursesEyebrow} title={p.coursesTitle} description={p.coursesText} />
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-5 md:grid-cols-2">
             {p.courses.map((c) => (
-              <article key={c.name} className="dc-card flex flex-col rounded-2xl border border-white/[.08] bg-[#160B0D] p-6">
-                <span className="text-4xl" aria-hidden="true">{c.emoji}</span>
-                <h3 className="mt-5 text-lg font-extrabold">{c.name}</h3>
-                <p className="mt-1 text-[11px] font-bold text-[#fc9cb1]">{c.size}</p>
-                <p className="mt-3 flex-1 text-xs leading-7 text-[#AA9297]">{c.text}</p>
+              <article key={c.name} className="dc-card relative flex flex-col overflow-hidden rounded-3xl border border-white/[.08] bg-[#160B0D] p-7 sm:p-8">
+                <div className="pointer-events-none absolute -top-24 -left-24 h-56 w-56 rounded-full bg-[#C8102E]/15 blur-[80px]" />
+                <span className="text-5xl" aria-hidden="true">{c.emoji}</span>
+                <h3 className="mt-5 text-2xl font-black">{c.name}</h3>
+                <p className="mt-1 text-xs font-bold text-[#fc9cb1]">{c.size}</p>
+                <p className="mt-4 flex-1 text-sm leading-8 text-[#BCA5A9]">{c.text}</p>
+                <ul className="mt-6 flex flex-wrap gap-2">
+                  {c.levels.map((l) => (
+                    <li key={l} className="rounded-full border border-[#FF3B5C]/25 bg-[#FF3B5C]/[.07] px-3 py-1 text-[11px] font-extrabold text-[#ffc2cd]">{l}</li>
+                  ))}
+                </ul>
               </article>
             ))}
           </div>
@@ -107,13 +114,15 @@ export default async function BarfiPage({ params }: PageProps<"/[lang]/barfi">) 
       {/* Friends */}
       <section className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28 lg:px-10">
         <SectionHeading eyebrow={p.friendsEyebrow} title={p.friendsTitle} description={p.friendsText} />
-        <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {p.friends.map((f) => (
-            <article key={f.id} className="dc-card group overflow-hidden rounded-2xl border border-white/[.08] bg-[#160B0D] text-center">
-              <div className="relative bg-gradient-to-b from-[#FF3B5C]/10 to-transparent pt-4">
+        <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+          {p.friends.map((f, i) => (
+            <article key={f.id} className={`dc-card group overflow-hidden rounded-2xl border border-white/[.08] bg-[#160B0D] text-center ${i === 0 ? "col-span-2 sm:col-span-1" : ""}`}>
+              <div className="relative bg-gradient-to-b from-[#FF3B5C]/12 via-[#FF3B5C]/[.04] to-transparent px-3 pt-6">
+                <div className="pointer-events-none absolute inset-x-6 bottom-2 h-6 rounded-[50%] bg-black/50 blur-md" />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/barfi/char-${f.id}.webp`} alt={f.name} width={242} height={320} loading="lazy"
-                  className="mx-auto h-44 w-auto object-contain transition duration-500 group-hover:-translate-y-1 sm:h-56" />
+                <img src={`/barfi/friends/${f.id}.webp`} alt={f.name} loading="lazy" decoding="async"
+                  width={f.id === "barfi" ? 520 : 310} height={f.id === "barfi" ? 774 : 1000}
+                  className="relative mx-auto h-56 w-auto object-contain drop-shadow-[0_18px_24px_rgba(0,0,0,.45)] transition duration-500 group-hover:-translate-y-1.5 sm:h-64" />
               </div>
               <div className="p-4">
                 <h3 className="text-base font-extrabold">{f.name}</h3>
@@ -144,20 +153,14 @@ export default async function BarfiPage({ params }: PageProps<"/[lang]/barfi">) 
         </div>
       </section>
 
-      {/* Tech */}
-      <section className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-10">
-        <div className="grid gap-10 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
-          <SectionHeading eyebrow={p.techEyebrow} title={p.techTitle} description={p.techText} />
-          <div>
-            <ul className="flex flex-wrap gap-2" dir="ltr">
-              {TECH.map((x) => (
-                <li key={x} className="rounded-xl border border-white/10 bg-white/[.03] px-4 py-2.5 font-mono text-xs font-bold text-[#e0cfd2]">{x}</li>
-              ))}
-            </ul>
-            <a href={REPO} target="_blank" rel="noreferrer" className="dc-button mt-6 inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[.04] px-5 py-3 text-sm font-bold text-[#F5E8EA] hover:bg-white/[.08]">
-              <Icon name="code" /> {p.github}
-            </a>
-          </div>
+      {/* Inside the app: 3D gallery of real screens */}
+      <section className="relative overflow-hidden py-20 sm:py-28">
+        <div className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#C8102E]/10 blur-[140px]" />
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <SectionHeading eyebrow={p.galleryEyebrow} title={p.galleryTitle} description={p.galleryText} />
+        </div>
+        <div className="mx-auto mt-10 max-w-6xl">
+          <BarfiGallery shots={SHOTS.map((k) => ({ src: `/barfi/app/${k}.webp`, caption: p.shots[k] }))} labels={{ prev: p.prev, next: p.next }} />
         </div>
       </section>
 
@@ -167,7 +170,7 @@ export default async function BarfiPage({ params }: PageProps<"/[lang]/barfi">) 
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/barfi-wave.webp" alt="" width={420} height={374} loading="lazy" className="h-32 w-auto" />
           <h2 className="mt-6 text-3xl font-black leading-[1.6] tracking-tight text-[#FED1DA] sm:text-4xl">{p.ctaTitle}</h2>
-          <div className="mt-8 flex justify-center"><Ctas /></div>
+          <div className="mt-8 flex justify-center">{ctas}</div>
         </div>
       </section>
 

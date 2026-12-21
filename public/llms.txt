@@ -16,7 +16,7 @@ Barfi is Laal Community's flagship learning app. Barfi is a snow leopard, Afghan
 - [Web app, iPhone and other devices](https://barfiaf.vercel.app/)
 - [Source code](https://github.com/Laal-Community/barfi)
 
-Courses: Programming (8 units, 23 lessons); Data Structures and Algorithms (17 units, 51 lessons); English (15 units, 45 lessons, with spoken pronunciation); English Alphabet for Kids under 6 (7 units, 38 lessons). Features: XP, daily goals and streaks with a shield, energy, smart review of missed questions, a character builder (skin tone, hair, chador or pakol, glasses, clothes), forgiving spelling, interactive diagrams, installable as an app.
+Courses: English from zero to C1 (A0 alphabet and first words, then A1 to C1: 11 sections, 210 lessons, with spoken pronunciation, speaking practice and a pronunciation lab); Programming (7 sections, 96 lessons: Python basics, the web, data structures and algorithms). Features: XP, daily goals and streaks with a shield, energy, smart review of missed questions, a character builder (skin tone, hair, chador or pakol, glasses, clothes), forgiving spelling, interactive diagrams, installable as an app.
 
 ## Datasets
 

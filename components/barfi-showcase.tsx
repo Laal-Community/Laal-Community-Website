@@ -54,17 +54,9 @@ export function BarfiShowcase() {
               className="dc-button inline-flex items-center gap-3 rounded-xl bg-gradient-to-l from-[#C8102E] to-[#e40e27] px-6 py-3.5 text-sm font-extrabold text-white shadow-[0_10px_40px_-10px_rgba(228,14,39,.7)] hover:brightness-110">
               <Icon name="sparkle" /> {b.more}
             </Link>
-            <a href="https://myappkhana.com/en/app/barfi" target="_blank" rel="noreferrer" data-magnetic
-              className="dc-button inline-flex items-center gap-3 rounded-xl border border-white/15 bg-white/[.04] px-6 py-3.5 text-sm font-bold text-[#F5E8EA] backdrop-blur hover:border-[#fb6e8b]/50 hover:bg-white/[.08]">
-              <Icon name="arrow-down" /> {b.store}
-            </a>
-            <a href="https://barfiaf.vercel.app/?source=laal" target="_blank" rel="noreferrer" data-magnetic
-              className="dc-button inline-flex items-center gap-3 rounded-xl border border-white/15 bg-white/[.04] px-6 py-3.5 text-sm font-bold text-[#F5E8EA] backdrop-blur hover:border-[#fb6e8b]/50 hover:bg-white/[.08]">
-              <Icon name="arrow-up-right" /> {b.pwa}
-            </a>
           </div>
           <p className="mt-4 max-w-xl text-xs leading-7 text-[#BCA5A9] sm:text-sm">
-            {b.storeNote}
+            {b.downloadNote}
           </p>
         </div>
 
