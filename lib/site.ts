@@ -10,7 +10,7 @@ export const BARFI = {
 };
 
 /** Public pages, without a locale prefix (Persian lives at these clean URLs). */
-export const PAGES = ["/", "/barfi", "/datasets", "/ideas"] as const;
+export const PAGES = ["/", "/barfi", "/datasets", "/ideas", "/about", "/privacy"] as const;
 
 export const abs = (path: string) => (path.startsWith("http") ? path : `${SITE_URL}${path === "/" ? "" : path}` || SITE_URL);
 

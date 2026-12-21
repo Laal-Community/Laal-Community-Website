@@ -1,12 +1,14 @@
 'use client'
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { liteMode } from "@/lib/lite";
 
 type Move = "wave" | "dance" | "cheer" | "think";
-type Labels = { moves: Record<Move, string>; tapHint: string; loading: string; alt: string; play: string };
+type Labels = { moves: Record<Move, string>; tapHint: string; loading: string; alt: string; play: string; load3d: string };
 type Api = { play(name: string, once?: boolean): void; random(prefix: string): void };
 
 const MOVES: Move[] = ["wave", "dance", "cheer", "think"];
+const noop = () => () => {};
 
 /**
  * Barfi's real rigged 3D model (the same GLB the app uses), playing its own animation clips.
@@ -18,10 +20,14 @@ export function BarfiStage({ labels }: { labels: Labels }) {
   const api = useRef<Api | null>(null);
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState<Move>("wave");
+  // On a weak connection the 1.4 MB model waits for a tap; elsewhere it loads right away.
+  const lite = useSyncExternalStore(noop, liteMode, () => false);
+  const [asked, setAsked] = useState(false);
+  const load = !lite || asked;
 
   useEffect(() => {
     const host = hostRef.current;
-    if (!host) return;
+    if (!host || !load) return;
     let disposed = false;
     let cleanup = () => {};
 
@@ -155,7 +161,7 @@ export function BarfiStage({ labels }: { labels: Labels }) {
     })();
 
     return () => { disposed = true; cleanup(); };
-  }, []);
+  }, [load]);
 
   const choose = (m: Move) => { setActive(m); api.current?.random(m); };
   const tap = () => api.current?.random(Math.random() < 0.5 ? "celebrate" : "cheer");
@@ -168,9 +174,16 @@ export function BarfiStage({ labels }: { labels: Labels }) {
         <img src="/barfi-wave.webp" alt={labels.alt} width={420} height={374}
           className="lc-barfi3d-still absolute inset-x-[10%] bottom-[10%] w-[80%] object-contain" />
         <div ref={hostRef} onClick={tap} className="absolute inset-0 cursor-pointer" role="presentation" />
-        <span className="lc-barfi3d-hint pointer-events-none absolute left-1/2 top-[4%] -translate-x-1/2 rounded-full border border-white/15 bg-[#160B0D]/70 px-4 py-1.5 text-[11px] font-bold text-[#FED1DA] backdrop-blur">
-          {ready ? labels.tapHint : labels.loading}
-        </span>
+        {!load ? (
+          <button type="button" onClick={() => setAsked(true)}
+            className="absolute left-1/2 top-[4%] -translate-x-1/2 rounded-full border border-white/20 bg-[#160B0D]/90 px-4 py-2 text-[11px] font-extrabold text-[#FED1DA]">
+            {labels.load3d}
+          </button>
+        ) : (
+          <span className="lc-barfi3d-hint pointer-events-none absolute left-1/2 top-[4%] -translate-x-1/2 rounded-full border border-white/15 bg-[#160B0D]/70 px-4 py-1.5 text-[11px] font-bold text-[#FED1DA] backdrop-blur">
+            {ready ? labels.tapHint : labels.loading}
+          </span>
+        )}
       </div>
       <div role="group" aria-label={labels.play} className="mt-4 grid grid-cols-4 gap-2 rounded-2xl border border-white/10 bg-white/[.03] p-1.5 backdrop-blur">
         {MOVES.map((m) => (

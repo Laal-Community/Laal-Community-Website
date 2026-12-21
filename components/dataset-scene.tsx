@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from "react";
+import { liteMode } from "@/lib/lite";
 
 /**
  * A 3D "database" icon for the datasets page: three ruby glass discs stacked like a
@@ -13,7 +14,7 @@ export function DatasetScene() {
 
   useEffect(() => {
     const host = hostRef.current;
-    if (!host) return;
+    if (!host || liteMode()) return; // weak connection or small device: the CSS look stays
     let disposed = false;
     let cleanup = () => {};
 

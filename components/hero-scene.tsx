@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from "react";
+import { liteMode } from "@/lib/lite";
 
 /**
  * Interactive WebGL scene behind the hero logo: a glowing crystal,
@@ -12,7 +13,7 @@ export function HeroScene() {
 
   useEffect(() => {
     const host = hostRef.current;
-    if (!host) return;
+    if (!host || liteMode()) return; // weak connection or small device: the CSS look stays
     let disposed = false;
     let cleanup = () => {};
 

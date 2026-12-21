@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Vazirmatn } from "next/font/google";
+import { LITE_TEST } from "@/lib/lite";
 import "../globals.css";
 import "../motion.css";
 import "../theme-light.css";
@@ -12,6 +13,8 @@ import { SITE_URL, languagesFor, siteJsonLd } from "@/lib/site";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+// Self-hosted with the site (no request to Google, no render-blocking stylesheet), swapped in when ready.
+const vazirmatn = Vazirmatn({ variable: "--font-vazirmatn", subsets: ["arabic", "latin"], display: "swap", fallback: ["Tahoma", "sans-serif"] });
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -61,13 +64,9 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const t = await getDictionary(lang);
   const meta = localeMeta[lang];
   return (
-    <html lang={meta.htmlLang} dir={meta.dir} data-theme="dark" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang={meta.htmlLang} dir={meta.dir} data-theme="dark" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} ${vazirmatn.variable} h-full antialiased`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" />
-        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("dc-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}` }} />
+        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("dc-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}if(${LITE_TEST})document.documentElement.dataset.lite="1";` }} />
       </head>
       <body className="min-h-full flex flex-col">
         <JsonLd data={siteJsonLd(meta.htmlLang, t.meta.description)} />

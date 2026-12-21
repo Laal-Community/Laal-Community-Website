@@ -82,7 +82,7 @@ export default async function BarfiPage({ params }: PageProps<"/[lang]/barfi">) 
             <p className="mt-4 max-w-xl text-xs leading-7 text-[#8F777C]">{b.storeNote}</p>
           </div>
           <div className="order-1 lg:order-2">
-            <BarfiStage labels={{ moves: p.moves, tapHint: p.tapHint, loading: p.loading, alt: b.alt, play: p.play }} />
+            <BarfiStage labels={{ moves: p.moves, tapHint: p.tapHint, loading: p.loading, alt: b.alt, play: p.play, load3d: p.load3d }} />
           </div>
         </div>
       </section>

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from "react";
+import { liteMode } from "@/lib/lite";
 
 type Variant = "wave" | "network";
 
@@ -15,7 +16,7 @@ export function BgScene({ variant, className = "" }: { variant: Variant; classNa
 
   useEffect(() => {
     const host = hostRef.current;
-    if (!host) return;
+    if (!host || liteMode()) return; // weak connection or small device: no 3D background
     let cleanup = () => {};
     let started = false;
     let disposed = false;

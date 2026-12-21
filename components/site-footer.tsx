@@ -9,11 +9,12 @@ export function SiteFooter({ t, lang }: { t: Dictionary; lang: Locale }) {
   const f = t.footer;
   const L = f.links;
   const explore: [string, string][] = [
-    [L.about, localePath(lang, "/#about")],
+    [L.about, localePath(lang, "/about")],
     [L.principles, localePath(lang, "/#principles")],
     [L.ecosystem, localePath(lang, "/#ecosystem")],
     [L.approach, localePath(lang, "/#approach")],
     [L.contribute, localePath(lang, "/#contribute")],
+    [L.privacy, localePath(lang, "/privacy")],
   ];
   const build: [string, string][] = [
     [t.nav.barfi, localePath(lang, "/barfi")],
@@ -67,7 +68,7 @@ export function SiteFooter({ t, lang }: { t: Dictionary; lang: Locale }) {
       </div>
       <div className="border-t border-white/[.06]">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-6 text-[11px] text-[#755F63] sm:flex-row sm:px-8 lg:px-10">
-          <p>© <Suspense fallback={null}><CurrentYear /></Suspense> Laal Community · {f.rights}</p>
+          <p>© <Suspense fallback={null}><CurrentYear /></Suspense> Laal Community · {f.rights} · <a href={localePath(lang, "/privacy")} className="dc-flink text-[#a38a8f]">{L.privacy}</a></p>
           <a href="#hero" className="dc-flink inline-flex items-center gap-2 text-[#a38a8f]">{f.top} <Icon name="chevron-up" className="h-3.5 w-3.5" /></a>
         </div>
       </div>
