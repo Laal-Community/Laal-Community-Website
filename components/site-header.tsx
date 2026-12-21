@@ -86,7 +86,7 @@ export function SiteHeader() {
         <div className="dc-menu-bg absolute inset-0 bg-[#090506]" onClick={closeFromBackdrop} />
         <div className="dc-menu-orb absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-[#7D0A24]/20 blur-[80px]" />
         <div className="dc-menu-orb absolute -right-24 bottom-10 h-72 w-72 rounded-full bg-[#C8102E]/20 blur-[80px]" />
-        <nav aria-label={n.mobileNav} className="relative flex h-full flex-col px-6 pb-10 pt-28">
+        <nav aria-label={n.mobileNav} className="relative flex h-full flex-col overflow-y-auto px-6 pb-10 pt-28">
           <ul className="space-y-0">
             {navItems.map((item, i) => (
               <li key={item.href} className="dc-menu-item" style={{ transitionDelay: open ? `${120 + i * 70}ms` : "0ms" }}>
@@ -104,7 +104,7 @@ export function SiteHeader() {
           <div className="dc-menu-item mt-8" style={{ transitionDelay: open ? "400ms" : "0ms" }}>
             <LanguageSegments tabIndex={open ? 0 : -1} />
           </div>
-          <div className="dc-menu-item mt-auto" style={{ transitionDelay: open ? "460ms" : "0ms" }}>
+          <div className="dc-menu-item mt-auto pt-8" style={{ transitionDelay: open ? "460ms" : "0ms" }}>
             <a href="https://github.com/Laal-Community" target="_blank" rel="noreferrer" tabIndex={open ? 0 : -1}
               className="dc-button dc-shine dc-cta-glow relative flex items-center justify-center gap-3 overflow-hidden rounded-2xl bg-gradient-to-l from-[#C8102E] to-[#7D0A24] px-6 py-4 text-sm font-extrabold text-white">
               {n.join} <Icon name="arrow-up-right" />
