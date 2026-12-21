@@ -176,7 +176,7 @@ export function BarfiStage({ labels }: { labels: Labels }) {
         <div ref={hostRef} onClick={tap} className="absolute inset-0 cursor-pointer" role="presentation" />
         {!load ? (
           <button type="button" onClick={() => setAsked(true)}
-            className="absolute left-1/2 top-[4%] -translate-x-1/2 rounded-full border border-white/20 bg-[#160B0D]/90 px-4 py-2 text-[11px] font-extrabold text-[#FED1DA]">
+            className="lc-barfi3d-load absolute left-1/2 top-[4%] -translate-x-1/2 rounded-full border border-white/20 bg-[#160B0D]/90 px-4 py-2 text-[11px] font-extrabold text-[#FED1DA]">
             {labels.load3d}
           </button>
         ) : (

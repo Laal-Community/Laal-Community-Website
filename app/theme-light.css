@@ -96,7 +96,7 @@ html[data-theme="light"] .text-white:not([class*="from-[#C8102E]"]):not(.dc-tab-
 html[data-theme="light"] .hover\:text-white:hover{color:#1d0c0f}
 html[data-theme="light"] .dc-gradient-text{background-image:linear-gradient(100deg,#1d0c0f 4%,#f91030 44%,#7D0A24 90%)}
 html[data-theme="light"] .dc-grid{background-image:linear-gradient(rgba(138,43,59,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(138,43,59,.07) 1px,transparent 1px)}
-html[data-theme="light"] canvas{filter:invert(1) hue-rotate(180deg) saturate(1.4)}
+html[data-theme="light"] canvas:not(.lc-barfi3d-canvas){filter:invert(1) hue-rotate(180deg) saturate(1.4)}
 html[data-theme="light"] .dc-footer-word{background-image:linear-gradient(180deg,rgba(196,44,70,.16),rgba(196,44,70,0) 85%)}
 html[data-theme="light"] [class*="shadow-black"],html[data-theme="light"] [class*="shadow-[0_30px"]{box-shadow:0 20px 50px -24px rgba(108,32,45,.25)}
 html[data-theme="light"] .dc-noise:before{opacity:.05}
@@ -112,3 +112,13 @@ html[data-theme="light"] .lc-soon-text{color:#9d0b24}
 html[data-theme="light"] .lc-soon{background:rgba(200,16,46,.10);border-color:rgba(200,16,46,.45)}
 html[data-theme="light"] .lc-barfi-glass{background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(255,59,92,.10) 45%,rgba(200,16,46,.18));border-color:rgba(200,16,46,.25)}
 html[data-theme="light"] .lc-barfi-ring{border-color:rgba(200,16,46,.4)}
+
+/* Opacity steps the generated block missed (language popover, Barfi 3D button). */
+html[data-theme="light"] .bg-\[\#1c0d10\]\/95{background-color:color-mix(in srgb,#ffffff 95%,transparent)}
+html[data-theme="light"] .bg-\[\#160B0D\]\/90{background-color:color-mix(in srgb,#ffffff 92%,transparent)}
+html[data-theme="light"] .hover\:bg-white\/\[\.06\]:hover{background-color:rgba(60,20,27,.06)}
+html[data-theme="light"] .border-white\/\[\.09\]{border-color:rgba(60,20,27,.1)}
+html[data-theme="light"] .dc-lang-opt[aria-selected="true"]{color:#9d0b24}
+/* Barfi 3D stage: keep real colors, soft floor shadow, readable labels. */
+html[data-theme="light"] .lc-barfi3d-floor{background:radial-gradient(closest-side,rgba(108,32,45,.18),transparent)}
+html[data-theme="light"] .lc-barfi3d-load,html[data-theme="light"] .lc-barfi3d-hint{background:rgba(255,255,255,.92);border-color:rgba(200,16,46,.35);color:#9d0b24;box-shadow:0 10px 30px -14px rgba(108,32,45,.35)}
