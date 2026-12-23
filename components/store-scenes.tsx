@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Icon } from "@/components/icon";
 import type { StoreApp, AppCategory } from "@/lib/store";
 
@@ -10,11 +10,9 @@ export type StoreText = {
   apps: Record<string, { name: string; desc: string }>;
 };
 
-const useReduced = () => {
-  const [r, setR] = useState(false);
-  useEffect(() => { setR(window.matchMedia("(prefers-reduced-motion: reduce)").matches); }, []);
-  return r;
-};
+const QUERY = "(prefers-reduced-motion: reduce)";
+const subscribe = (cb: () => void) => { const m = window.matchMedia(QUERY); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb); };
+const useReduced = () => useSyncExternalStore(subscribe, () => window.matchMedia(QUERY).matches, () => false);
 
 /**
  * A ring of app icons standing in 3D space. It turns on its own and turns faster with the scroll;
