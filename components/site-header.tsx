@@ -16,6 +16,7 @@ export function SiteHeader() {
     { label: n.home, en: "HOME", href: href("/") },
     { label: n.barfi, en: "BARFI", href: href("/barfi") },
     { label: n.datasets, en: "DATASETS", href: href("/datasets") },
+    { label: n.npm, en: "NPM", href: href("/npm") },
     { label: n.ideas, en: "IDEAS", href: href("/ideas") },
     { label: n.about, en: "ABOUT", href: href("/about") },
     { label: n.projects, en: "PROJECTS", href: href("/#ecosystem") },

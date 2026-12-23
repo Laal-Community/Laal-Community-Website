@@ -19,6 +19,7 @@ export function SiteFooter({ t, lang }: { t: Dictionary; lang: Locale }) {
   const build: [string, string][] = [
     [t.nav.barfi, localePath(lang, "/barfi")],
     [L.datasets, localePath(lang, "/datasets")],
+    [L.npm, localePath(lang, "/npm")],
     [L.apps, localePath(lang, "/#ecosystem")],
     [L.ideas, localePath(lang, "/ideas")],
     [L.github, "https://github.com/Laal-Community"],
