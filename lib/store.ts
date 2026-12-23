@@ -8,7 +8,7 @@ export const BARFI = {
 const GH = "https://github.com/Laal-Community/";
 const PG = "https://laal-community.github.io/";
 
-export type AppKey = "barfi" | "gheymat" | "mima" | "zakat" | "paymana" | "tarhsaz" | "rasid";
+export type AppKey = "barfi" | "gheymat" | "mima" | "zakat" | "paymana";
 export type AppCategory = "learn" | "work" | "life" | "language";
 
 export type StoreApp = {
@@ -31,8 +31,6 @@ export const storeApps: StoreApp[] = [
   { key: "zakat", en: "Zakat & Ushr", category: "life", icon: PG + "zakat-ushr-calculator/icons/icon-192.png", color: "#13896f", site: PG + "zakat-ushr-calculator/", repo: GH + "zakat-ushr-calculator", offline: true },
   { key: "paymana", en: "Paymana", category: "life", icon: PG + "paymana/icons/icon-192.png", color: "#3b63c4", site: PG + "paymana/", repo: GH + "paymana", offline: true },
   { key: "gheymat", en: "Gheymat-Chap", category: "work", icon: PG + "Gheymat-Chap/assets/android-chrome-192x192.png", color: "#059669", site: PG + "Gheymat-Chap/", repo: GH + "Gheymat-Chap", offline: true },
-  { key: "rasid", en: "Rasid Khan", category: "work", icon: PG + "Rasid-Khan/assets/laal-community-logo.png", color: "#e0475f", site: PG + "Rasid-Khan/", repo: GH + "Rasid-Khan", offline: true },
-  { key: "tarhsaz", en: "Tarhsaz", category: "work", icon: PG + "Tarhsaz/assets/apple-touch-icon.png", color: "#a855f7", site: PG + "Tarhsaz/", repo: GH + "Tarhsaz", offline: true },
 ];
 
 export const storeCategories: AppCategory[] = ["learn", "language", "life", "work"];

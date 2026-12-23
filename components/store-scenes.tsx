@@ -76,74 +76,119 @@ export function StoreRing({ apps }: { apps: StoreApp[] }) {
 }
 
 /**
- * A pinned shelf: while the reader scrolls down, the apps slide sideways like a coverflow,
- * the one in the middle facing forward and the rest turned away.
+ * A custom 3D coverflow slider: drag or swipe it, use the arrows, the dots or the arrow keys.
+ * The card in front faces the reader; the others turn away and sink back. It plays on its own
+ * until the reader touches it, and pauses while off screen.
  */
-export function StoreShelf({ apps, text, rtl }: { apps: StoreApp[]; text: StoreText; rtl: boolean }) {
-  const pinRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
+export function StoreSlider({ apps, text, rtl, labels }: { apps: StoreApp[]; text: StoreText; rtl: boolean; labels: { prev: string; next: string; goTo: string } }) {
+  const n = apps.length;
+  const [index, setIndex] = useState(0);
+  const [drag, setDrag] = useState(0); // drag offset in cards, while the pointer is down
+  const [dragging, setDragging] = useState(false);
+  const [auto, setAuto] = useState(true);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const start = useRef<{ x: number; y: number; w: number; locked: boolean | null } | null>(null);
   const reduced = useReduced();
+  const dirSign = rtl ? -1 : 1;
 
+  const go = (i: number) => setIndex(((i % n) + n) % n);
+
+  // Autoplay while visible and untouched
   useEffect(() => {
-    const pin = pinRef.current, track = trackRef.current;
-    if (!pin || !track || reduced) return;
-    pin.dataset.live = "1";
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const r = pin.getBoundingClientRect();
-      const span = r.height - window.innerHeight;
-      const p = Math.max(0, Math.min(1, span > 0 ? -r.top / span : 0));
-      const cards = Array.from(track.children) as HTMLElement[];
-      const w = cards[0]?.offsetWidth ?? 280;
-      const gap = 24;
-      const center = p * (cards.length - 1);
-      cards.forEach((c, i) => {
-        const d = i - center; // distance from the middle, in cards
-        const ad = Math.min(3, Math.abs(d));
-        const x = d * (w + gap) * 0.62 * (rtl ? -1 : 1);
-        const ry = Math.max(-55, Math.min(55, -d * 38)) * (rtl ? -1 : 1);
-        c.style.transform = `translate3d(calc(-50% + ${x}px), -50%, ${-ad * 140}px) rotateY(${ry}deg)`;
-        c.style.zIndex = String(100 - Math.round(ad * 10));
-        c.style.opacity = String(Math.max(0, 1 - ad * 0.28));
-        c.dataset.front = ad < 0.5 ? "1" : "0";
-      });
-      pin.style.setProperty("--shelf-p", p.toFixed(3));
-    };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    update();
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); delete pin.dataset.live; };
-  }, [reduced, rtl, apps.length]);
+    if (!auto || reduced) return;
+    const el = stageRef.current;
+    let visible = false;
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
+    if (el) io.observe(el);
+    const id = window.setInterval(() => { if (visible && !document.hidden) setIndex((i) => (i + 1) % n); }, 3800);
+    return () => { window.clearInterval(id); io.disconnect(); };
+  }, [auto, reduced, n]);
 
+  const onDown = (e: React.PointerEvent) => {
+    if ((e.target as HTMLElement).closest("a,button")) return;
+    const w = (stageRef.current?.querySelector<HTMLElement>(".dc-slide")?.offsetWidth ?? 280) * 0.7;
+    start.current = { x: e.clientX, y: e.clientY, w, locked: null };
+    setAuto(false);
+  };
+  const onMove = (e: React.PointerEvent) => {
+    const s = start.current;
+    if (!s) return;
+    const dx = e.clientX - s.x, dy = e.clientY - s.y;
+    if (s.locked === null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+      s.locked = Math.abs(dx) > Math.abs(dy); // horizontal drags only; vertical keeps scrolling the page
+      if (s.locked) { (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); setDragging(true); }
+    }
+    if (s.locked) setDrag((-dx / s.w) * dirSign);
+  };
+  const onUp = () => {
+    if (start.current?.locked) {
+      const moved = Math.round(drag);
+      const step = moved !== 0 ? moved : Math.abs(drag) > 0.18 ? Math.sign(drag) : 0;
+      go(index + step);
+    }
+    start.current = null;
+    setDrag(0);
+    setDragging(false);
+  };
+  const onKey = (e: React.KeyboardEvent) => {
+    const fwd = rtl ? "ArrowLeft" : "ArrowRight", back = rtl ? "ArrowRight" : "ArrowLeft";
+    if (e.key === fwd) { setAuto(false); go(index + 1); e.preventDefault(); }
+    if (e.key === back) { setAuto(false); go(index - 1); e.preventDefault(); }
+  };
+
+  const pos = index + drag;
   return (
-    <div ref={pinRef} data-no-reveal className="dc-shelf" style={{ ["--n" as string]: apps.length }}>
-      <div className="dc-shelf-sticky">
-        <div ref={trackRef} className="dc-shelf-track">
-          {apps.map((a) => {
-            const x = text.apps[a.key];
-            return (
-              <article key={a.key} className="dc-shelf-card" style={{ ["--c" as string]: a.color }}>
-                <div className="dc-shelf-shine" />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={a.icon} alt="" width={112} height={112} loading="lazy" className="dc-shelf-icon" />
-                <p className="mt-5 text-[10px] font-bold tracking-[.2em] text-white/60" dir="ltr">{a.en.toUpperCase()}</p>
-                <h3 className="mt-1 text-2xl font-black text-white">{x.name}</h3>
-                <p className="mt-2 text-xs leading-6 text-white/75">{x.desc}</p>
-                <div className="mt-4 flex flex-wrap justify-center gap-1.5">
-                  <span className="rounded-full bg-black/25 px-2.5 py-0.5 text-[10px] font-bold text-white">{text.cats[a.category]}</span>
-                  <span className="rounded-full bg-black/25 px-2.5 py-0.5 text-[10px] font-bold text-white">{text.free}</span>
-                  {a.offline && <span className="rounded-full bg-black/25 px-2.5 py-0.5 text-[10px] font-bold text-white">{text.offline}</span>}
-                </div>
-                <a href={a.site} target="_blank" rel="noreferrer" className="dc-button mt-5 inline-flex items-center gap-2 rounded-full bg-white px-6 py-2.5 text-xs font-extrabold text-[#1d0c0f]">
-                  {text.get} <Icon name="arrow-up-right" className="h-3.5 w-3.5" />
-                </a>
-              </article>
-            );
-          })}
+    <div className="dc-slider" data-dragging={dragging ? "1" : "0"}>
+      <div ref={stageRef} className="dc-slider-stage" tabIndex={0} role="region" aria-roledescription="carousel" aria-label={text.apps[apps[index].key].name}
+        onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onKeyDown={onKey}>
+        {apps.map((a, i) => {
+          // shortest way round the loop
+          let d = i - pos;
+          if (d > n / 2) d -= n;
+          if (d < -n / 2) d += n;
+          const ad = Math.min(3, Math.abs(d));
+          const x = d * 62 * dirSign; // % of card width
+          const ry = Math.max(-60, Math.min(60, -d * 42)) * dirSign;
+          const x2 = text.apps[a.key];
+          const front = ad < 0.5;
+          return (
+            <article key={a.key} className="dc-slide" aria-hidden={!front} data-front={front ? "1" : "0"}
+              style={{ ["--c" as string]: a.color, transform: `translate(-50%, -50%) translateX(${x}%) translateZ(${-ad * 150}px) rotateY(${ry}deg) scale(${1 - ad * 0.06})`, zIndex: 100 - Math.round(ad * 10), opacity: Math.max(0, 1 - ad * 0.3) }}
+              onClick={() => { if (!front && !dragging) { setAuto(false); go(i); } }}>
+              <div className="dc-shelf-shine" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={a.icon} alt="" width={112} height={112} draggable={false} loading="lazy" className="dc-shelf-icon" />
+              <p className="mt-5 text-[10px] font-bold tracking-[.2em] text-white/60" dir="ltr">{a.en.toUpperCase()}</p>
+              <h3 className="mt-1 text-2xl font-black text-white">{x2.name}</h3>
+              <p className="mt-2 text-xs leading-6 text-white/75">{x2.desc}</p>
+              <div className="mt-4 flex flex-wrap justify-center gap-1.5">
+                <span className="rounded-full bg-black/25 px-2.5 py-0.5 text-[10px] font-bold text-white">{text.cats[a.category]}</span>
+                <span className="rounded-full bg-black/25 px-2.5 py-0.5 text-[10px] font-bold text-white">{text.free}</span>
+                {a.offline && <span className="rounded-full bg-black/25 px-2.5 py-0.5 text-[10px] font-bold text-white">{text.offline}</span>}
+              </div>
+              <a href={a.site} target="_blank" rel="noreferrer" tabIndex={front ? 0 : -1} className="dc-button mt-5 inline-flex items-center gap-2 rounded-full bg-white px-6 py-2.5 text-xs font-extrabold text-[#1d0c0f]">
+                {text.get} <Icon name="arrow-up-right" className="h-3.5 w-3.5" />
+              </a>
+            </article>
+          );
+        })}
+      </div>
+
+      <div className="dc-slider-controls">
+        <button type="button" aria-label={labels.prev} onClick={() => { setAuto(false); go(index - 1); }} className="dc-slider-arrow">
+          <Icon name="arrow-left" className={`h-4 w-4 ${rtl ? "rotate-180" : ""}`} />
+        </button>
+        <div className="flex items-center gap-2">
+          {apps.map((a, i) => (
+            <button key={a.key} type="button" aria-label={`${labels.goTo} ${text.apps[a.key].name}`} aria-current={i === index}
+              onClick={() => { setAuto(false); go(i); }} className="dc-slider-dot" data-on={i === index ? "1" : "0"} style={{ ["--c" as string]: a.color }}>
+              {i === index && auto && !reduced && <span key={index} className="dc-slider-dot-fill" />}
+            </button>
+          ))}
         </div>
-        <div className="dc-shelf-progress"><span /></div>
+        <button type="button" aria-label={labels.next} onClick={() => { setAuto(false); go(index + 1); }} className="dc-slider-arrow">
+          <Icon name="arrow-left" className={`h-4 w-4 ${rtl ? "" : "rotate-180"}`} />
+        </button>
       </div>
     </div>
   );

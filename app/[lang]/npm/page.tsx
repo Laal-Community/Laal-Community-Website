@@ -7,6 +7,7 @@ import { SectionHeading } from "@/components/section-heading";
 import { NpmScene } from "@/components/npm-scene";
 import { NpmEnhancer } from "@/components/npm-enhancer";
 import { Icon } from "@/components/icon";
+import { Count } from "@/components/count";
 import { getDictionary } from "@/dictionaries";
 import { packages, installAll, NPM_ORG_URL } from "@/lib/packages";
 import { languagesFor, npmJsonLd, SITE_URL } from "@/lib/site";
@@ -91,7 +92,7 @@ export default async function NpmPage({ params }: PageProps<"/[lang]/npm">) {
                 {p.stats.map((s) => (
                   <div key={s.label} className="rounded-2xl border border-white/[.08] bg-[#160B0D] px-4 py-4">
                     <dt className="sr-only">{s.label}</dt>
-                    <dd className="text-2xl font-black text-white">{s.value}</dd>
+                    <dd className="text-2xl font-black text-white"><Count value={s.value} /></dd>
                     <dd className="mt-1 text-[11px] text-[#AA9297]">{s.label}</dd>
                   </div>
                 ))}
@@ -156,7 +157,7 @@ export default async function NpmPage({ params }: PageProps<"/[lang]/npm">) {
       </div>
 
       {/* Pinned terminal: types the install as you scroll */}
-      <section className="dc-npm-pin relative">
+      <section className="dc-npm-pin relative hidden lg:block">
         <div className="dc-npm-pin-inner sticky top-0 flex min-h-screen items-center">
           <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:px-10">
             <div>

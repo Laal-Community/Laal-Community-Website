@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SectionHeading } from "@/components/section-heading";
 import { DatasetScene } from "@/components/dataset-scene";
 import { Icon } from "@/components/icon";
+import { Count } from "@/components/count";
 import { getDictionary } from "@/dictionaries";
 import { datasets } from "@/lib/datasets";
 import { languagesFor, datasetsJsonLd, SITE_URL } from "@/lib/site";
@@ -58,7 +59,7 @@ export default async function DatasetsPage({ params }: PageProps<"/[lang]/datase
               {p.stats.map((s) => (
                 <div key={s.label} className="rounded-2xl border border-white/[.08] bg-[#160B0D] px-4 py-4">
                   <dt className="sr-only">{s.label}</dt>
-                  <dd className="text-2xl font-black text-white">{s.value}</dd>
+                  <dd className="text-2xl font-black text-white"><Count value={s.value} /></dd>
                   <dd className="mt-1 text-[11px] text-[#AA9297]">{s.label}</dd>
                 </div>
               ))}

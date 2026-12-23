@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SectionHeading } from "@/components/section-heading";
 import { MotionEnhancer } from "@/components/motion-enhancer";
-import { StoreGrid, StoreRing, StoreShelf, type StoreText } from "@/components/store-scenes";
+import { StoreGrid, StoreRing, StoreSlider, type StoreText } from "@/components/store-scenes";
 import { Icon } from "@/components/icon";
 import { getDictionary } from "@/dictionaries";
 import { storeApps } from "@/lib/store";
@@ -61,15 +61,6 @@ export default async function StorePage({ params }: PageProps<"/[lang]/store">) 
                 {p.gridTitle} <Icon name="arrow-down" />
               </a>
             </div>
-            <dl className="mt-9 grid max-w-md grid-cols-3 gap-3">
-              {p.stats.map((s) => (
-                <div key={s.label} className="rounded-2xl border border-white/[.08] bg-[#160B0D] px-4 py-4">
-                  <dt className="sr-only">{s.label}</dt>
-                  <dd className="text-2xl font-black text-white">{s.value}</dd>
-                  <dd className="mt-1 text-[11px] text-[#AA9297]">{s.label}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
           <div className="order-1 min-w-0 lg:order-2">
             <StoreRing apps={storeApps} />
@@ -103,12 +94,12 @@ export default async function StorePage({ params }: PageProps<"/[lang]/store">) 
         </div>
       </section>
 
-      {/* Pinned coverflow shelf */}
-      <section className="relative pt-16">
+      {/* 3D slider */}
+      <section className="relative overflow-hidden pb-10 pt-16" data-no-reveal>
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <SectionHeading eyebrow={p.galleryEyebrow} title={p.galleryTitle} description={p.galleryText} />
         </div>
-        <StoreShelf apps={storeApps} text={text} rtl={dir === "rtl"} />
+        <StoreSlider apps={storeApps} text={text} rtl={dir === "rtl"} labels={{ prev: p.prev, next: p.next, goTo: p.goTo }} />
       </section>
 
       {/* All apps */}

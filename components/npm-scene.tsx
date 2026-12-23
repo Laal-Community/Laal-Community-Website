@@ -189,7 +189,7 @@ export function NpmScene() {
         if (!visible || document.hidden) return;
         const t = clock.getElapsedTime();
         const speed = reduced ? 0.1 : 1;
-        intro = Math.min(1, intro + (reduced ? 1 : 0.012));
+        intro = reduced ? 1 : Math.min(1, t / 1.8);
         const ease = 1 - Math.pow(1 - intro, 4);
         sp += (scrollP - sp) * (reduced ? 1 : 0.07);
 

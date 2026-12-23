@@ -29,7 +29,7 @@ Each dataset has its own GitHub repository; most have a public JSON API and a se
 - [Afghan and Iranian Persian differences](https://laal-community.github.io/dataset-dari-persian-differences/): words, usage and pronunciation that differ between Afghan and Iranian Persian, each with a source. API: https://laal-community.github.io/dataset-dari-persian-differences/api/dari-persian-differences
 - [Cities and villages of Afghanistan](https://github.com/Laal-Community/dataset-afghanistan-cities-villages): 30,921 places with coordinates, province and district, from GeoNames.
 - [Pashto dictionary](https://github.com/Laal-Community/dataset-pashto-dictionary): 1,555 Pashto words with English and Dari meanings.
-- [Proverbs and idioms](https://github.com/Laal-Community/dataset-proverbs-idioms): 1,195 Dari and Pashto proverbs and idioms with meanings.
+- [Proverbs and idioms](https://laal-community.github.io/dataset-proverbs-idioms/): 1,195 Dari and Pashto proverbs and idioms with meanings. API: https://laal-community.github.io/dataset-proverbs-idioms/api/proverbs-idioms
 - [Afghan names](https://github.com/Laal-Community/dataset-names): 383 names with meanings in Dari, Pashto and English.
 - [History of Afghanistan](https://github.com/Laal-Community/dataset-history-figures): 367 figures, places, events and states, from Wikidata.
 - [Dari spelling](https://github.com/Laal-Community/dataset-dari-spelling): 266 Dari words with correct and common incorrect spellings.

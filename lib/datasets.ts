@@ -26,7 +26,7 @@ export const datasets: Dataset[] = [
   { key: "differences", en: "Afghan & Iranian Persian", repo: GH + "dataset-dari-persian-differences", site: PAGES + "dataset-dari-persian-differences/", api: PAGES + "dataset-dari-persian-differences/api/dari-persian-differences", format: "JSON · CSV · TSV", langs: false },
   { key: "places", en: "Cities & Villages", repo: GH + "dataset-afghanistan-cities-villages", site: PAGES + "dataset-afghanistan-cities-villages/", api: PAGES + "dataset-afghanistan-cities-villages/api/places", format: "JSON", langs: true },
   { key: "pashtoDict", en: "Pashto Dictionary", repo: GH + "dataset-pashto-dictionary", site: PAGES + "dataset-pashto-dictionary/", api: PAGES + "dataset-pashto-dictionary/api/pashto-dictionary", format: "JSON", langs: true },
-  { key: "proverbs", en: "Proverbs & Idioms", repo: GH + "dataset-proverbs-idioms", format: "JSON", langs: true },
+  { key: "proverbs", en: "Proverbs & Idioms", repo: GH + "dataset-proverbs-idioms", site: PAGES + "dataset-proverbs-idioms/", api: PAGES + "dataset-proverbs-idioms/api/proverbs-idioms", format: "JSON", langs: true },
   { key: "names", en: "Afghan Names", repo: GH + "dataset-names", site: PAGES + "dataset-names/", api: PAGES + "dataset-names/api/names", format: "JSON", langs: true },
   { key: "history", en: "History of Afghanistan", repo: GH + "dataset-history-figures", site: PAGES + "dataset-history-figures/", api: PAGES + "dataset-history-figures/api/history-figures", format: "JSON", langs: true },
   { key: "spelling", en: "Dari Spelling", repo: GH + "dataset-dari-spelling", site: PAGES + "dataset-dari-spelling/", api: PAGES + "dataset-dari-spelling/api/spelling", format: "JSON", langs: false },

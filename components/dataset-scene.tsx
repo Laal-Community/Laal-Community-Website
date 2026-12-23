@@ -58,8 +58,8 @@ export function DatasetScene() {
         const body = new THREE.Mesh(
           new THREE.CylinderGeometry(R, R, H, 72, 1, false),
           new THREE.MeshStandardMaterial({
-            color: "#3a0a12", emissive: i === 2 ? bright : ruby, emissiveIntensity: 0.28 + i * 0.06,
-            metalness: 0.55, roughness: 0.22, transparent: true, opacity: 0.9,
+            color: "#8a1026", emissive: i === 2 ? bright : ruby, emissiveIntensity: 0.5 + i * 0.12,
+            metalness: 0.3, roughness: 0.35, transparent: true, opacity: 0.96,
           }),
         );
         g.add(body);
@@ -131,18 +131,10 @@ export function DatasetScene() {
         cubes.push({ m, r: 3 + (i % 3) * 0.45, a: (i / 9) * Math.PI * 2, s: 0.25 + (i % 4) * 0.06, y: -1.4 + (i % 5) * 0.7 });
       }
 
-      // Floor glow ring
-      const halo = new THREE.Mesh(
-        new THREE.RingGeometry(2.3, 3.4, 96),
-        new THREE.MeshBasicMaterial({ color: ruby, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }),
-      );
-      halo.rotation.x = -Math.PI / 2;
-      halo.position.y = -1.95;
-      scene.add(halo);
-
-      scene.add(new THREE.AmbientLight(0xffffff, 0.45));
-      const key = new THREE.PointLight(bright, 60, 30); key.position.set(4, 5, 6); scene.add(key);
-      const rimLight = new THREE.PointLight(deep, 50, 30); rimLight.position.set(-5, -2, -3); scene.add(rimLight);
+      // Directional lights do not fade with distance, so the stack reads the same on every screen size
+      scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+      const key = new THREE.DirectionalLight(0xffd1da, 2.2); key.position.set(4, 6, 6); scene.add(key);
+      const rimLight = new THREE.DirectionalLight(bright, 1.4); rimLight.position.set(-5, -2, -3); scene.add(rimLight);
 
       const resize = () => {
         const w = host.clientWidth, h = host.clientHeight;
@@ -174,7 +166,7 @@ export function DatasetScene() {
         if (!visible || document.hidden) return;
         const t = clock.getElapsedTime();
         const sp = reduced ? 0.12 : 1;
-        intro = Math.min(1, intro + (reduced ? 1 : 0.014));
+        intro = reduced ? 1 : Math.min(1, t / 1.6); // time-based, so slow phones finish the drop-in too
         const ease = 1 - Math.pow(1 - intro, 3);
 
         // Discs drop in one after another, then breathe apart a little
@@ -230,10 +222,8 @@ export function DatasetScene() {
     <div ref={hostRef} aria-hidden="true" className="dc-dataset-scene relative aspect-square w-full">
       {/* Fallback while three.js loads, or when WebGL is unavailable */}
       <div className="dc-dataset-fallback absolute inset-0 grid place-items-center">
-        <div className="flex flex-col items-center gap-2">
-          {[0, 1, 2].map((i) => (
-            <span key={i} className="block h-10 w-36 rounded-[50%] border-2 border-[#FF3B5C]/50 bg-[#C8102E]/20 shadow-[0_0_30px_#C8102E55]" />
-          ))}
+        <div className="dc-cta-art dc-cta-discs scale-125 sm:scale-150">
+          {[0, 1, 2, 3].map((i) => <span key={i} style={{ ["--i" as string]: i }} />)}
         </div>
       </div>
     </div>

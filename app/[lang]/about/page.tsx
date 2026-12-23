@@ -1,3 +1,4 @@
+import { Count } from "@/components/count";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -59,7 +60,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
           {stats.map((s) => (
             <div key={s.label} className="rounded-2xl border border-white/[.08] bg-[#160B0D] px-5 py-5">
               <dt className="sr-only">{s.label}</dt>
-              <dd className="text-3xl font-black text-white">{s.value}</dd>
+              <dd className="text-3xl font-black text-white"><Count value={s.value} /></dd>
               <dd className="mt-1 text-xs text-[#AA9297]">{s.label}</dd>
             </div>
           ))}

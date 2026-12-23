@@ -46,7 +46,7 @@ export function HomeCta({ kind, t, lang, flip = false }: { kind: Kind; t: Dictio
       <Link href={localePath(lang, href[kind])}
         className={`dc-cta-card group relative mx-auto grid max-w-7xl items-center gap-6 overflow-hidden rounded-[2rem] border border-white/[.08] bg-[#160B0D] p-7 sm:p-10 ${flip ? "md:grid-cols-[.8fr_1.2fr]" : "md:grid-cols-[1.2fr_.8fr]"}`}>
         <div className="dc-grid pointer-events-none absolute inset-0 opacity-40" />
-        <div className="dc-cta-glow pointer-events-none absolute -top-24 h-72 w-72 rounded-full bg-[#C8102E]/25 blur-[90px]" />
+        <div className="dc-hcta-glow pointer-events-none absolute -top-24 h-72 w-72 rounded-full bg-[#C8102E]/25 blur-[90px]" />
         <div className={`relative ${flip ? "md:order-2" : ""}`}>
           <p className="text-[10px] font-extrabold tracking-[.25em] text-[#FB515F]" dir="ltr">{c.eyebrow}</p>
           <h2 className="mt-3 text-2xl font-black leading-[1.6] tracking-tight sm:text-4xl">{c.title}</h2>

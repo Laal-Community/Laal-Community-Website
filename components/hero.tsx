@@ -29,10 +29,6 @@ export function Hero({ t, lang }: { t: Dictionary; lang: Locale }) {
             <a href="#about" data-magnetic className="dc-button dc-shine dc-cta-glow relative inline-flex items-center gap-3 overflow-hidden rounded-xl bg-gradient-to-l from-[#C8102E] to-[#e40e27] px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-red-950/50">
               {h.ctaAbout} <Icon name="arrow-left" className="dc-flip h-4 w-4" />
             </a>
-            <a href="https://github.com/Laal-Community" target="_blank" rel="noreferrer"
-              className="dc-button inline-flex items-center gap-3 rounded-xl border border-white/15 bg-white/[.04] px-6 py-3.5 text-sm font-bold text-[#F5E8EA] backdrop-blur hover:border-[#fb6e8b]/50 hover:bg-white/[.08]">
-              {h.ctaGithub} <Icon name="arrow-up-right" />
-            </a>
             <a href={localePath(lang, "/ideas")}
               className="dc-button inline-flex items-center gap-3 rounded-xl border border-[#fb6183]/35 bg-[#7D0A24]/10 px-6 py-3.5 text-sm font-bold text-[#F5E8EA] backdrop-blur hover:border-[#FF3B5C]/50 hover:bg-[#7D0A24]/20">
               {h.ctaIdeas} <Icon name="lightbulb" />

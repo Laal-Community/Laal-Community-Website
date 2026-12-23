@@ -6,6 +6,7 @@ import { SectionHeading } from "@/components/section-heading";
 import { BarfiStage } from "@/components/barfi-stage";
 import { BarfiGallery } from "@/components/barfi-gallery";
 import { Icon } from "@/components/icon";
+import { Count } from "@/components/count";
 import { getDictionary } from "@/dictionaries";
 import { languagesFor, barfiJsonLd, SITE_URL } from "@/lib/site";
 import { JsonLd } from "@/components/json-ld";
@@ -73,7 +74,7 @@ export default async function BarfiPage({ params }: PageProps<"/[lang]/barfi">) 
               {p.stats.map((s) => (
                 <div key={s.label} className="rounded-2xl border border-white/[.08] bg-[#160B0D] px-4 py-4">
                   <dt className="sr-only">{s.label}</dt>
-                  <dd className="text-2xl font-black text-white">{s.value}</dd>
+                  <dd className="text-2xl font-black text-white"><Count value={s.value} /></dd>
                   <dd className="mt-1 text-[11px] text-[#AA9297]">{s.label}</dd>
                 </div>
               ))}
