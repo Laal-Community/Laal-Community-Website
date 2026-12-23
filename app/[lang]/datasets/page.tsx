@@ -110,7 +110,7 @@ export default async function DatasetsPage({ params }: PageProps<"/[lang]/datase
                 <div className="mt-4 flex flex-wrap gap-1.5">
                   <span className="rounded-md bg-white/[.06] px-2 py-0.5 text-[10px] text-[#c9b5b9]" dir="ltr">{d.format}</span>
                   {d.langs && <span className="rounded-md bg-white/[.06] px-2 py-0.5 text-[10px] text-[#c9b5b9]">{p.langs}</span>}
-                  {d.key === "vajeyab" && <span className="rounded-md bg-[#FF3B5C]/10 px-2 py-0.5 text-[10px] font-bold text-[#fb737d]">{p.draft}</span>}
+                  {!d.site && <span className="rounded-md bg-[#FF3B5C]/10 px-2 py-0.5 text-[10px] font-bold text-[#fb737d]">{p.draft}</span>}
                 </div>
                 <div className="mt-6 flex gap-2">
                   {d.site && (

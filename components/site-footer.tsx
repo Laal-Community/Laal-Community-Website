@@ -11,7 +11,6 @@ export function SiteFooter({ t, lang }: { t: Dictionary; lang: Locale }) {
   const explore: [string, string][] = [
     [L.about, localePath(lang, "/about")],
     [L.principles, localePath(lang, "/#principles")],
-    [L.ecosystem, localePath(lang, "/#ecosystem")],
     [L.approach, localePath(lang, "/#approach")],
     [L.contribute, localePath(lang, "/#contribute")],
     [L.privacy, localePath(lang, "/privacy")],
@@ -20,7 +19,7 @@ export function SiteFooter({ t, lang }: { t: Dictionary; lang: Locale }) {
     [t.nav.barfi, localePath(lang, "/barfi")],
     [L.datasets, localePath(lang, "/datasets")],
     [L.npm, localePath(lang, "/npm")],
-    [L.apps, localePath(lang, "/#ecosystem")],
+    [L.store, localePath(lang, "/store")],
     [L.ideas, localePath(lang, "/ideas")],
     [L.github, "https://github.com/Laal-Community"],
   ];

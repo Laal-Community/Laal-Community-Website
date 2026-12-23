@@ -27,8 +27,13 @@ Each dataset has its own GitHub repository; most have a public JSON API and a se
 - [Solar Hijri Calendar](https://laal-community.github.io/dataset-solar-hijri-calendar/): 12 months, 7 weekdays and 4 seasons in Persian, Pashto and English, with day counts and approximate Gregorian mapping. API: https://laal-community.github.io/dataset-solar-hijri-calendar/api/solar-hijri-calendar
 - [Country Codes](https://laal-community.github.io/dataset-country-codes/): 249 countries and territories in three languages with ISO codes and calling codes. API: https://laal-community.github.io/dataset-country-codes/api/country-codes
 - [Afghan and Iranian Persian differences](https://laal-community.github.io/dataset-dari-persian-differences/): words, usage and pronunciation that differ between Afghan and Iranian Persian, each with a source. API: https://laal-community.github.io/dataset-dari-persian-differences/api/dari-persian-differences
-- [Vajeyab dictionary data](https://github.com/Laal-Community/vajeyab-data): draft entries for a dictionary of Afghan Persian, one JSON file per word, based on DMLex.
-- [SVG World Maps data](https://github.com/Laal-Community/svg-world-maps-data): raw SVG map files for the svg-world-maps library.
+- [Cities and villages of Afghanistan](https://github.com/Laal-Community/dataset-afghanistan-cities-villages): 30,921 places with coordinates, province and district, from GeoNames.
+- [Pashto dictionary](https://github.com/Laal-Community/dataset-pashto-dictionary): 1,555 Pashto words with English and Dari meanings.
+- [Proverbs and idioms](https://github.com/Laal-Community/dataset-proverbs-idioms): 1,195 Dari and Pashto proverbs and idioms with meanings.
+- [Afghan names](https://github.com/Laal-Community/dataset-names): 383 names with meanings in Dari, Pashto and English.
+- [History of Afghanistan](https://github.com/Laal-Community/dataset-history-figures): 367 figures, places, events and states, from Wikidata.
+- [Dari spelling](https://github.com/Laal-Community/dataset-dari-spelling): 266 Dari words with correct and common incorrect spellings.
+- [Local units](https://github.com/Laal-Community/dataset-local-units): 26 local units such as ser, man, jerib and gaz with metric equivalents.
 
 ## Apps
 

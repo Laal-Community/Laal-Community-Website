@@ -1,17 +1,14 @@
 import { datasets } from "@/lib/datasets";
 import { packages } from "@/lib/packages";
+import { storeApps, BARFI } from "@/lib/store";
 
 /** The site's canonical address. Used for metadataBase, the sitemap, robots and structured data. */
 export const SITE_URL = "https://laalcommunity.vercel.app";
 export const GITHUB_URL = "https://github.com/Laal-Community";
-export const BARFI = {
-  store: "https://myappkhana.com/en/app/barfi",
-  web: "https://barfiaf.vercel.app/",
-  repo: "https://github.com/Laal-Community/barfi",
-};
+export { BARFI };
 
 /** Public pages, without a locale prefix (Persian lives at these clean URLs). */
-export const PAGES = ["/", "/barfi", "/datasets", "/npm", "/ideas", "/about", "/privacy"] as const;
+export const PAGES = ["/", "/barfi", "/datasets", "/npm", "/store", "/ideas", "/about", "/privacy"] as const;
 
 export const abs = (path: string) => (path.startsWith("http") ? path : `${SITE_URL}${path === "/" ? "" : path}` || SITE_URL);
 
@@ -82,7 +79,7 @@ export function datasetsJsonLd(url: string, names: Record<string, { name: string
         sameAs: d.repo,
         creator: { "@id": `${SITE_URL}/#org` },
         inLanguage: d.langs ? ["fa", "ps", "en"] : ["fa"],
-        spatialCoverage: d.key === "svgData" || d.key === "countries" ? undefined : { "@type": "Place", name: "Afghanistan" },
+        spatialCoverage: d.key === "countries" ? undefined : { "@type": "Place", name: "Afghanistan" },
         ...(d.api ? { distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: d.api }] } : {}),
       },
     })),
@@ -107,6 +104,29 @@ export function npmJsonLd(url: string, pkgs: Record<string, { title: string; des
         runtimePlatform: "Node.js",
         license: `https://opensource.org/licenses/${p.license}`,
         version: p.version,
+        author: { "@id": `${SITE_URL}/#org` },
+      },
+    })),
+  };
+}
+
+export function storeJsonLd(url: string, apps: Record<string, { name: string; desc: string }>) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    url,
+    itemListElement: storeApps.map((a, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": a.key === "barfi" ? "MobileApplication" : "WebApplication",
+        name: `${a.en} (${apps[a.key].name})`,
+        description: apps[a.key].desc,
+        url: a.site,
+        image: a.icon.startsWith("/") ? SITE_URL + a.icon : a.icon,
+        applicationCategory: a.category === "learn" ? "EducationalApplication" : a.category === "work" ? "BusinessApplication" : "UtilitiesApplication",
+        operatingSystem: a.key === "barfi" ? "Android, Web" : "Any (web browser)",
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         author: { "@id": `${SITE_URL}/#org` },
       },
     })),

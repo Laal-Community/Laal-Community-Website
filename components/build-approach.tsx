@@ -13,7 +13,7 @@ export function BuildApproach({ t }: { t: Dictionary }) {
       <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32 lg:px-10">
       <div className="grid gap-14 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">
         <div>
-          <SectionHeading eyebrow="05 / HOW WE BUILD" title={a.title} description={a.description} />
+          <SectionHeading eyebrow="04 / HOW WE BUILD" title={a.title} description={a.description} />
           <div className="mt-8 rounded-2xl border border-[#C8102E]/20 bg-gradient-to-br from-[#C8102E]/10 to-[#7D0A24]/[.06] p-5 backdrop-blur-md">
             <p className="text-xs leading-8 text-[#E8D7DA]">{a.note}</p>
           </div>

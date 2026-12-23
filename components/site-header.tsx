@@ -19,7 +19,7 @@ export function SiteHeader() {
     { label: n.npm, en: "NPM", href: href("/npm") },
     { label: n.ideas, en: "IDEAS", href: href("/ideas") },
     { label: n.about, en: "ABOUT", href: href("/about") },
-    { label: n.projects, en: "PROJECTS", href: href("/#ecosystem") },
+    { label: n.store, en: "STORE", href: href("/store") },
   ];
   const [open, setOpenState] = useState(false);
   const openedAt = useRef(0);

@@ -31,7 +31,7 @@ export function BarfiShowcase() {
       <div className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[620px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#C8102E]/15 blur-[140px]" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1fr_1fr] lg:px-10">
         <div className="relative z-10">
-          <p className="text-[10px] font-extrabold tracking-[.24em] text-[#FB515F]">04 / FLAGSHIP</p>
+          <p className="text-[10px] font-extrabold tracking-[.24em] text-[#FB515F]">03 / FLAGSHIP</p>
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <h2 className="text-5xl font-black leading-[1.4] text-[#FED1DA] sm:text-6xl"><span className="dc-gradient-text">{b.name}</span></h2>
             <span className="lc-soon relative inline-flex items-center gap-2 rounded-full border border-[#FF3B5C]/40 bg-[#FF3B5C]/10 px-4 py-1.5 lc-soon-text text-xs font-extrabold text-[#ffd0d8]">
