@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useRef } from "react";
-import { liteMode } from "@/lib/lite";
 
 type Variant = "wave" | "network";
 
@@ -16,7 +15,10 @@ export function BgScene({ variant, className = "" }: { variant: Variant; classNa
 
   useEffect(() => {
     const host = hostRef.current;
-    if (!host || liteMode()) return; // weak connection or small device: no 3D background
+    if (!host) return;
+    // Light enough to run everywhere (small screens already draw fewer points); only Data Saver turns it off.
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (saveData) return;
     let cleanup = () => {};
     let started = false;
     let disposed = false;
