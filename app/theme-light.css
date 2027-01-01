@@ -122,3 +122,7 @@ html[data-theme="light"] .dc-lang-opt[aria-selected="true"]{color:#9d0b24}
 /* Barfi 3D stage: keep real colors, soft floor shadow, readable labels. */
 html[data-theme="light"] .lc-barfi3d-floor{background:radial-gradient(closest-side,rgba(108,32,45,.18),transparent)}
 html[data-theme="light"] .lc-barfi3d-load,html[data-theme="light"] .lc-barfi3d-hint{background:rgba(255,255,255,.92);border-color:rgba(200,16,46,.35);color:#9d0b24;box-shadow:0 10px 30px -14px rgba(108,32,45,.35)}
+/* Fonts page: feature bullets, and the specimen panels that stay dark in the light theme. */
+html[data-theme="light"] .text-\[\#d6c3c6\]{color:#4a3337}
+html[data-theme="light"] .dc-font-card .dc-font-spec .dc-font-spec-word.text-white{color:#fff}
+html[data-theme="light"] .dc-font-spec-laal .dc-font-spec-abc{color:#d6c3c6}
