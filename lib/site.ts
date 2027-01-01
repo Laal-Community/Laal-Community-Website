@@ -8,7 +8,7 @@ export const GITHUB_URL = "https://github.com/Laal-Community";
 export { BARFI };
 
 /** Public pages, without a locale prefix (Persian lives at these clean URLs). */
-export const PAGES = ["/", "/barfi", "/datasets", "/npm", "/store", "/ideas", "/about", "/privacy"] as const;
+export const PAGES = ["/", "/barfi", "/datasets", "/npm", "/store", "/articles", "/ideas", "/about", "/privacy"] as const;
 
 export const abs = (path: string) => (path.startsWith("http") ? path : `${SITE_URL}${path === "/" ? "" : path}` || SITE_URL);
 
@@ -130,5 +130,49 @@ export function storeJsonLd(url: string, apps: Record<string, { name: string; de
         author: { "@id": `${SITE_URL}/#org` },
       },
     })),
+  };
+}
+
+type ArticleLd = { slug: string; title: string; description: string; date: string; author: string; tags: string[]; lang: string; langs: string[] };
+
+const articleUrl = (lang: string, slug: string) => `${SITE_URL}${lang === "fa" ? "" : `/${lang}`}/articles/${slug}`;
+const LD_LANG: Record<string, string> = { fa: "fa-AF", ps: "ps-AF", en: "en" };
+
+/** One article: schema.org Article, published by Laal Community, with its translations. */
+export function articleJsonLd(a: ArticleLd, wordCountMinutes: number) {
+  const url = articleUrl(a.lang, a.slug);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    mainEntityOfPage: url,
+    url,
+    headline: a.title,
+    description: a.description,
+    datePublished: a.date,
+    dateModified: a.date,
+    inLanguage: LD_LANG[a.lang],
+    keywords: a.tags.join(", "),
+    timeRequired: `PT${wordCountMinutes}M`,
+    image: `${SITE_URL}/laal-logo.webp`,
+    author: { "@type": "Organization", name: a.author === "Laal" ? "Laal Community" : a.author, url: SITE_URL },
+    publisher: { "@id": `${SITE_URL}/#org` },
+    isPartOf: { "@type": "Blog", "@id": `${SITE_URL}/articles#blog` },
+    workTranslation: a.langs.filter((l) => l !== a.lang).map((l) => ({ "@type": "Article", url: articleUrl(l, a.slug), inLanguage: LD_LANG[l] })),
+  };
+}
+
+/** The articles page: a Blog listing every article in this language. */
+export function articlesJsonLd(lang: string, url: string, name: string, description: string, list: ArticleLd[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": `${SITE_URL}/articles#blog`,
+    url,
+    name,
+    description,
+    inLanguage: LD_LANG[lang],
+    publisher: { "@id": `${SITE_URL}/#org` },
+    blogPost: list.map((a) => ({ "@type": "BlogPosting", headline: a.title, description: a.description, datePublished: a.date, url: articleUrl(lang, a.slug), keywords: a.tags.join(", ") })),
   };
 }
