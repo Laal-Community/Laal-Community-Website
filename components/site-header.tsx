@@ -18,8 +18,7 @@ export function SiteHeader() {
     { label: n.datasets, en: "DATASETS", href: href("/datasets") },
     { label: n.npm, en: "NPM", href: href("/npm") },
     { label: n.ideas, en: "IDEAS", href: href("/ideas") },
-    { label: n.articles, en: "ARTICLES", href: href("/articles") },
-    { label: n.about, en: "ABOUT", href: href("/about") },
+    { label: n.fonts, en: "FONTS", href: href("/fonts") },
     { label: n.store, en: "STORE", href: href("/store") },
   ];
   const [open, setOpenState] = useState(false);

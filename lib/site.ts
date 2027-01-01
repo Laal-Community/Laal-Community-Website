@@ -8,7 +8,7 @@ export const GITHUB_URL = "https://github.com/Laal-Community";
 export { BARFI };
 
 /** Public pages, without a locale prefix (Persian lives at these clean URLs). */
-export const PAGES = ["/", "/barfi", "/datasets", "/npm", "/store", "/articles", "/ideas", "/about", "/privacy"] as const;
+export const PAGES = ["/", "/barfi", "/datasets", "/npm", "/fonts", "/store", "/articles", "/ideas", "/about", "/privacy"] as const;
 
 export const abs = (path: string) => (path.startsWith("http") ? path : `${SITE_URL}${path === "/" ? "" : path}` || SITE_URL);
 
