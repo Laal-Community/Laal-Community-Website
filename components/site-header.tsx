@@ -18,6 +18,7 @@ export function SiteHeader() {
     { label: n.datasets, en: "DATASETS", href: href("/datasets") },
     { label: n.npm, en: "NPM", href: href("/npm") },
     { label: n.ideas, en: "IDEAS", href: href("/ideas") },
+    { label: n.articles, en: "ARTICLES", href: href("/articles") },
     { label: n.about, en: "ABOUT", href: href("/about") },
     { label: n.store, en: "STORE", href: href("/store") },
   ];
@@ -63,7 +64,7 @@ export function SiteHeader() {
 
           <nav aria-label={n.mainNav} className="hidden items-center gap-1 rounded-xl border border-white/[.06] bg-white/[.03] p-1 lg:flex">
             {navItems.map((item) => (
-              <Link key={item.href} href={item.href} className="dc-navlink rounded-lg px-4 py-2 text-xs font-semibold text-[#BCA5A9] transition hover:text-white">{item.label}</Link>
+              <Link key={item.href} href={item.href} className="dc-navlink rounded-lg px-3 py-2 text-xs xl:px-4 font-semibold text-[#BCA5A9] transition hover:text-white">{item.label}</Link>
             ))}
           </nav>
 

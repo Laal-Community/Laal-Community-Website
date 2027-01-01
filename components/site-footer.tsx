@@ -10,6 +10,7 @@ export function SiteFooter({ t, lang }: { t: Dictionary; lang: Locale }) {
   const L = f.links;
   const explore: [string, string][] = [
     [L.about, localePath(lang, "/about")],
+    [L.articles, localePath(lang, "/articles")],
     [L.principles, localePath(lang, "/#principles")],
     [L.approach, localePath(lang, "/#approach")],
     [L.contribute, localePath(lang, "/#contribute")],
