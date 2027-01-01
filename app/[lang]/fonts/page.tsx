@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SectionHeading } from "@/components/section-heading";
 import { FontTester } from "@/components/font-tester";
+import { FontScene } from "@/components/font-scene";
 import { Icon } from "@/components/icon";
 import { getDictionary } from "@/dictionaries";
 import { fonts, fontFaceCss } from "@/lib/fonts";
@@ -28,7 +29,7 @@ export default async function FontsPage({ params }: PageProps<"/[lang]/fonts">) 
   const t = await getDictionary(lang);
   const p = t.fontsPage;
   const { dir, htmlLang } = localeMeta[lang];
-  const faces = fonts.map((f) => `@font-face{font-family:"${f.family}";src:url("${f.woff2}") format("woff2");font-display:swap}`).join("");
+  const faces = fonts.map((f) => `@font-face{font-family:"${f.family}";src:url("${f.local}") format("woff2");font-display:swap}`).join("");
 
   return (
     <main dir={dir} lang={htmlLang} className="dc-site min-h-screen overflow-x-clip bg-[#090506] text-[#FED1DA] selection:bg-rose-300 selection:text-[#090506]">
@@ -40,7 +41,13 @@ export default async function FontsPage({ params }: PageProps<"/[lang]/fonts">) 
         <div className="absolute -right-48 top-10 -z-10 h-[420px] w-[420px] rounded-full bg-[#C8102E]/15 blur-[130px] dc-pulse" />
         <div className="absolute -left-40 top-[38rem] -z-10 h-[360px] w-[360px] rounded-full bg-[#7D0A24]/15 blur-[130px] dc-pulse" />
 
-        <section className="dc-enter pb-14 pt-10 sm:pt-20 lg:pb-20 lg:pt-24">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.05fr_.95fr] lg:gap-12">
+          <div className="order-1 mx-auto w-full max-w-[300px] pt-8 sm:max-w-[400px] lg:sticky lg:top-24 lg:order-2 lg:max-w-[540px] lg:self-start lg:pt-16">
+            <FontScene />
+          </div>
+
+          <div className="order-2 min-w-0 lg:order-1">
+        <section className="dc-enter pb-14 pt-2 sm:pt-16 lg:pb-20 lg:pt-24">
           <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#FF3B5C]/20 bg-[#FF3B5C]/[.06] px-4 py-2 text-[11px] font-bold text-[#fb737d]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#FF3B5C] shadow-[0_0_12px_#FF3B5C]" />
             {p.badge}
@@ -58,12 +65,19 @@ export default async function FontsPage({ params }: PageProps<"/[lang]/fonts">) 
 
         <section id="list" className="pb-20 sm:pb-28">
           <SectionHeading eyebrow={p.listEyebrow} title={p.listTitle} description={p.listText} />
-          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+          <div className="mt-12 space-y-8">
             {fonts.map((f) => {
               const x = p.fonts[f.key];
               return (
-                <article key={f.key} style={{ ["--acc" as string]: f.accent }}
-                  className="dc-card flex min-w-0 flex-col rounded-3xl border border-white/[.08] bg-[#160B0D] p-6 sm:p-7">
+                <article key={f.key} style={{ ["--acc" as string]: f.accent }} data-font={f.key}
+                  className="dc-font-card dc-card flex min-w-0 flex-col overflow-hidden rounded-3xl border border-white/[.08] bg-[#160B0D] p-6 sm:p-7">
+                  <div className={`dc-font-spec dc-font-spec-${f.key} relative -mx-6 -mt-6 mb-7 overflow-hidden px-6 py-10 sm:-mx-7 sm:-mt-7 sm:px-7 sm:py-12`} dir="rtl">
+                    <span className="dc-font-spec-tag absolute top-4 font-mono text-[10px] font-bold tracking-[.2em]" dir="ltr">{f.family.toUpperCase()}</span>
+                    <p className="dc-font-spec-word text-center text-white" style={{ fontFamily: `"${f.family}", sans-serif` }}>
+                      {x.specB ? `${x.specA} ${x.specB}` : x.specA}
+                    </p>
+                    <p className="dc-font-spec-abc mt-5 text-center" style={{ fontFamily: `"${f.family}", sans-serif` }}>ا ب پ ت ث ج چ ح خ د ذ ر ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن و ه ی</p>
+                  </div>
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="font-mono text-[10px] text-[#786065]" dir="ltr">{f.en}</p>
@@ -104,6 +118,8 @@ export default async function FontsPage({ params }: PageProps<"/[lang]/fonts">) 
             })}
           </div>
         </section>
+          </div>
+        </div>
       </div>
 
       <SiteFooter t={t} lang={lang} />

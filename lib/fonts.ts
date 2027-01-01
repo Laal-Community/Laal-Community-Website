@@ -6,6 +6,8 @@ export type LaalFont = {
   version: string;
   license: string;
   woff2: string;
+  /** Self-hosted copy used on this site (same file as the tagged release). */
+  local: string;
   repo: string;
   site: string;
   release: string;
@@ -21,6 +23,7 @@ export const fonts: LaalFont[] = [
     version: "0.3.0",
     license: "OFL-1.1",
     woff2: "https://cdn.jsdelivr.net/gh/Laal-Community/laal-font@v0.3.0/fonts/LaalLite-Regular.woff2",
+    local: "/fonts/LaalLite-Regular.woff2",
     repo: "https://github.com/Laal-Community/laal-font",
     site: "https://laal-community.github.io/laal-font/",
     release: "https://github.com/Laal-Community/laal-font/releases/latest",
@@ -34,6 +37,7 @@ export const fonts: LaalFont[] = [
     version: "1.0.0",
     license: "OFL-1.1",
     woff2: "https://cdn.jsdelivr.net/gh/Laal-Community/laal-pixel@v1.0.0/fonts/webfonts/LaalPixel-Regular.woff2",
+    local: "/fonts/LaalPixel-Regular.woff2",
     repo: "https://github.com/Laal-Community/laal-pixel",
     site: "https://laal-community.github.io/laal-pixel/",
     release: "https://github.com/Laal-Community/laal-pixel/releases/latest",
