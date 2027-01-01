@@ -42,6 +42,12 @@ Each dataset has its own GitHub repository; most have a public JSON API and a se
 - [Zakat and Ushr](https://laal-community.github.io/zakat-ushr-calculator/): zakat and ushr calculator based on Hanafi fiqh.
 - [Paymana (پیمانه)](https://laal-community.github.io/paymana/): convert Afghan units (seer, man, jerib, gaz) to kilograms, hectares and metres, with province presets.
 
+## Articles
+
+Long reads from Laal Community in Persian (Dari), Pashto and English. List: https://laalcommunity.vercel.app/en/articles
+
+- [Brick by brick: why Laal is building Afghanistan's technology infrastructure](https://laalcommunity.vercel.app/en/articles/laal-mission): Laal's mission (open datasets, practical and learning apps, building blocks for developers such as npm packages and fonts, and empowering people), why Laal is independent and stands on community support, and how to help. Persian: https://laalcommunity.vercel.app/articles/laal-mission · Pashto: https://laalcommunity.vercel.app/ps/articles/laal-mission
+
 ## Get involved
 
 - [Ideas](https://laalcommunity.vercel.app/en/ideas): suggest a project and vote on others.
